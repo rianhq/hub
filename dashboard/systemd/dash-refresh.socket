@@ -1,0 +1,12 @@
+# hub.example.com 새로고침 단추 — Caddy(도커) → 호스트 브리지 127.0.0.1:8131. 연결마다 dash-refresh@.service 하나.
+[Unit]
+Description=hub.example.com refresh socket
+
+[Socket]
+ListenStream=127.0.0.1:8131
+FreeBind=yes
+Accept=yes
+MaxConnections=4
+
+[Install]
+WantedBy=sockets.target

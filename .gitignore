@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+.wrangler/
+node_modules/
+dashboard/web/data/
+*.log
+.DS_Store

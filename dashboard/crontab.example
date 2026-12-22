@@ -1,0 +1,12 @@
+# hub.example.com (OPS-600) — OCI crontab. 메인 체크아웃에서 돈다(Caddy 가 이 web/ 폴더를 서빙).
+# 데이터 5분마다 — 장부·로그 읽기 + 공개 글 목록 1쪽(블로그별). 로그인·브라우저 없음.
+*/5 * * * * cd $REPO/scripts/dashboard && python3 build.py >> $HOME/.local/share/dashboard/cron.log 2>&1
+# 애드포스트 수익 코치 매일 08:30(NBLOG-392, 예전 OPS-604 제안 자리) — 조회수·애드포스트 수집 뒤. claude -p 1회(월요일·1일은 회고 1회 더).
+# 제안만 — Insights·Discord 로 번호 붙여 보내고 사용자가 승인한 것만 세션이 반영(NBLOG-393). 자동으로 바꾸는 것 없음.
+30 11 * * * cd $REPO/scripts/naver-blog && python3 ../dashboard/build.py && python3 ../dashboard/suggest.py >> $HOME/.local/share/dashboard/cron.log 2>&1
+# 애드센스 사이트 승인 상태 매일 09:05(OPS-658) — 읽기 전용 API. 바뀌면 디스코드(승인·거절)
+5 9 * * * cd $REPO/scripts/dashboard && python3 adsense.py >> $HOME/.local/share/dashboard/cron.log 2>&1
+# Naver › Benchmark 탭(OPS-687) — 오늘 기준 최근 7일. 04:30 = trend_learn(03:40) 뒤 새 날 반영, 07:20~23:20 2시간마다 = 방문·발행 수 갱신(재시도 07:50 회차도 받음).
+# 비로그인 공개 페이지 70여 곳 × 3요청(본문은 글 주소별 캐시) + 처음 보는 블로그만 claude -p 1회
+30 4 * * * cd $REPO/scripts/dashboard && python3 benchmark.py >> $HOME/.local/share/dashboard/cron.log 2>&1
+20 7-23/2 * * * cd $REPO/scripts/dashboard && python3 benchmark.py >> $HOME/.local/share/dashboard/cron.log 2>&1

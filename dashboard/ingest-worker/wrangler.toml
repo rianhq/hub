@@ -1,0 +1,12 @@
+# ingest-worker — 외부 기기가 JSON 을 넣어 두는 수신함 (Cloudflare Workers + KV).
+# 배포: (이 디렉터리에서) npx wrangler@4 deploy
+# 시크릿 2개 — 보내는 쪽(쓰기 전용) / 서버(읽기·삭제용). 값은 코드·저장소에 두지 않는다.
+#   npx wrangler@4 secret put SEND_SECRET
+#   npx wrangler@4 secret put PULL_SECRET
+name = "ingest-worker"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+
+[[kv_namespaces]]
+binding = "BOX"
+id = "<YOUR_KV_NAMESPACE_ID>"   # npx wrangler kv namespace create BOX 로 만든 값

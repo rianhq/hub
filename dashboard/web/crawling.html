@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crawling · HUB</title>
+<link rel="preload" href="/assets/fonts/hub-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hub-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/dashboard.css">
+<script>try{if((JSON.parse(localStorage.getItem("dash.lnb"))?.narrow??matchMedia("(max-width: 1100px)").matches)&&!matchMedia("(max-width: 760px)").matches)document.documentElement.dataset.lnb="narrow"}catch{}</script><!-- 축소 LNB 를 첫 페인트 전에(OPS-707) -->
+</head>
+<body>
+<!-- Crawling 메뉴 하나 — 탭은 ?t=overview|youtube|nefcon|fashion|misc (옛 ?g= 주소도 읽는다, OPS-719) -->
+<script>document.body.dataset.page = "crawl";</script>
+<div class="app" id="app">
+<header class="hdr" id="hdr"></header>
+<div class="scrim" id="scrim"></div>
+<div class="body">
+  <div class="side" id="side"></div>
+  <div class="content">
+  <main class="main">
+    <div class="head">
+      <div><h1 id="title">Crawling</h1><div class="sub"><span id="sub">불러오는 중…</span></div></div>
+    </div>
+    <nav class="tabs ptabs" id="ptabs" aria-label="묶음"></nav>
+    <div id="errors"></div>
+    <section id="ov-sec" hidden>
+      <div class="sec"><span class="st">Status</span><span class="sm" id="ov-at"></span></div>
+      <div class="box scroll" id="ov"></div>
+    </section>
+    <section id="auto-sec">
+      <div class="sec"><span class="st">Auto Collection</span><span class="sm" id="at"></span></div>
+      <div class="box scroll" id="auto"></div>
+    </section>
+    <section id="hold-sec">
+      <div class="sec"><span class="st">List Only · Automation On Hold</span><span class="sm">초기 대량 정리 전·주제 판정 채널·수집기 준비 중 · 사용자 감독으로 처리</span></div>
+      <div class="box scroll" id="hold"></div>
+    </section>
+    <section id="looks-sec" hidden>
+      <div class="sec"><span class="st">Outfit → Musinsa Sets</span><span class="sm" id="looks-at"></span></div>
+      <div id="looks"></div>
+    </section>
+  </main>
+  </div>
+</div>
+</div>
+<script src="/assets/common.js"></script>
+<script src="/assets/crawling.js"></script>
+</body>
+</html>

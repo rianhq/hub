@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threads · HUB</title>
+<link rel="preload" href="/assets/fonts/hub-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hub-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/dashboard.css">
+<script>try{if((JSON.parse(localStorage.getItem("dash.lnb"))?.narrow??matchMedia("(max-width: 1100px)").matches)&&!matchMedia("(max-width: 760px)").matches)document.documentElement.dataset.lnb="narrow"}catch{}</script><!-- 축소 LNB 를 첫 페인트 전에(OPS-707) -->
+</head>
+<body data-page="threads">
+<div class="app" id="app">
+<header class="hdr" id="hdr"></header>
+<div class="scrim" id="scrim"></div>
+<div class="body">
+  <div class="side" id="side"></div>
+  <div class="content">
+  <main class="main">
+    <div class="head">
+      <div><h1 id="title">Threads</h1><div class="sub"><span id="sub">불러오는 중…</span></div></div>
+    </div>
+    <nav class="tabs ptabs" id="ptabs" aria-label="채널"></nav>
+    <section id="tapp" hidden></section>
+    <div id="errors"></div>
+    <div class="links" id="links"></div>
+    <!-- Overview(OPS-686) — 왼쪽 Today·할 일·수익, 오른쪽 계정(리스트/카드)·벤치마크 -->
+    <div class="tov" id="tov">
+      <aside class="tov-side">
+        <section>
+          <div class="sec"><span class="st">Today</span><span class="sm" id="todayat"></span></div>
+          <div class="box tov-today" id="ttoday"><div class="empty-li">불러오는 중…</div></div>
+        </section>
+        <section>
+          <div class="sec"><span class="st">Needs Attention <span class="mono" id="needn"></span></span><span class="sm" id="needsplit"></span></div>
+          <div class="box" id="checks"></div>
+        </section>
+        <section>
+          <div class="sec"><span class="st">Revenue</span><span class="sm" id="metsat"></span></div>
+          <div class="box tov-rev" id="mets"></div>
+        </section>
+      </aside>
+      <div class="tov-main">
+        <section>
+          <div class="sec"><span class="st">Accounts</span><span class="tov-acr"><span class="sm" id="acctat"></span>
+            <span class="tov-view" role="group" aria-label="보기 방식">
+              <button type="button" class="ibtn" data-view="list" aria-label="리스트로 보기" title="리스트"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></button>
+              <button type="button" class="ibtn" data-view="card" aria-label="카드로 보기" title="카드"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button>
+            </span></span></div>
+          <div id="taccts"><div class="box empty-li">불러오는 중…</div></div>
+        </section>
+        <section id="benchsec" hidden>
+          <div class="sec"><span class="st">Benchmarks</span><span class="sm" id="benchat"></span></div>
+          <div class="tov-bench" id="bench"></div>
+        </section>
+      </div>
+    </div>
+    <div id="tall"></div>
+    <section>
+      <div class="sec"><span class="st">Recent Posts</span><span class="sm" id="itemsnote"></span></div>
+      <div class="box" id="items"></div>
+    </section>
+  </main>
+  </div>
+</div>
+</div>
+<script src="/assets/common.js"></script>
+<script src="/assets/revenue.js"></script>
+<script src="/assets/threads.js"></script>
+<script src="/assets/platform.js"></script>
+</body>
+</html>

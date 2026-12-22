@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naver · HUB</title>
+<link rel="preload" href="/assets/fonts/hub-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hub-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<!-- 시안: Claude Design DashFinal.dc.html (OPS-601). 데이터: data/naver-blog.json(build.py, 5분) · data/suggestions.json(suggest.py) -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/dashboard.css">
+<link rel="stylesheet" href="/assets/benchmark.css">
+<style>
+.tf{margin:0;padding:14px 16px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:6px 12px;font-size:12.5px;line-height:1.5;border-bottom:1px solid var(--line)}
+.tf dt{color:var(--dim)} .tf dd{margin:0;overflow-wrap:anywhere}
+.tlz{padding:12px 16px;font-size:12.5px;line-height:1.6;border-bottom:1px solid var(--line)}
+.tlz div+div{margin-top:4px}
+#trend .pt a{color:inherit;text-decoration:none}
+#trend .pt a:hover{text-decoration:underline}
+details.tfold>summary{padding:10px 16px;cursor:pointer}
+/* Trend Fit(OPS-725) — 블로그별 판정 동그라미 + 개선점. 디스코드 대신 여기 맨 위 */
+.fit-r{padding:12px 16px;border-bottom:1px solid var(--line)}
+.fit-h{display:flex;align-items:center;gap:8px;font-size:13px;flex-wrap:wrap}
+.fit-h .mono{color:var(--mute);font-size:12px}
+.fit-t{margin:6px 0 0 16px;padding:0;font-size:12.5px;line-height:1.6}
+.fit-s{padding:10px 16px;font-size:12px;color:var(--mute);line-height:1.6}
+details.tfold[open]>summary{border-bottom:1px solid var(--line)}
+/* Insights — Blog Goals 카드(블로그별 7일 평균 ÷ 목표 막대) · Coach History 타임라인(OPS-709) */
+.bg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.bg-c{background:var(--panel);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.bg-h{display:flex;align-items:center;gap:8px;min-width:0;margin-bottom:4px}
+.bg-h .av{width:22px;height:22px;font-size:11px;border-radius:6px}
+.bg-h b{font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bg-h .chip{margin-left:auto;font-size:11px;padding:1px 8px}
+.bg-m{display:flex;align-items:baseline;gap:6px;font-size:12.5px;margin-top:4px}
+.bg-l{color:var(--mute);width:64px;flex:none}
+.bg-m b{font-weight:600}
+.bg-p{margin-left:auto;color:var(--mute);font-size:12px}
+.bg-bar{height:6px;border-radius:3px;background:var(--track);overflow:hidden}
+.bg-bar i{display:block;height:100%;border-radius:3px;min-width:2px}
+.bg-n{font-size:12px;line-height:1.5;color:var(--ink);margin-top:6px;padding-top:8px;border-top:1px solid var(--line);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:1100px){.bg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.bg-grid{gap:8px}.bg-c{padding:12px}.bg-h{flex-wrap:wrap;row-gap:4px}.bg-h .chip{margin-left:30px}.bg-l{width:100%;font-size:12px}.bg-m{flex-wrap:wrap;gap:0 6px}}
+.ch-d{position:relative;border-top:1px solid var(--line)}
+.ch-d::before{content:"";position:absolute;left:76px;top:0;bottom:0;width:2px;background:var(--line)}
+#coachpast>.ch-d:first-child{border-top:0}#coachpast>.ch-d:first-child::before{top:20px}
+.ch-d>summary{list-style:none;cursor:pointer}.ch-d>summary::-webkit-details-marker{display:none}
+.ch-r{display:grid;grid-template-columns:44px 10px minmax(0,1fr) auto 14px;gap:12px;align-items:center;padding:10px 16px;font-size:13px}
+.ch-d>summary:hover,.ch-d[open]>summary{background:var(--hi)}
+.ch-dt{display:flex;flex-direction:column;line-height:1.25;font-weight:600}.ch-dt .sm{font-weight:400;font-family:inherit}
+.ch-dot{position:relative;width:10px;height:10px;border-radius:50%;background:var(--panel);box-shadow:inset 0 0 0 2px var(--ctl)}
+#coachpast>.ch-d:first-child .ch-dot{background:var(--accent);box-shadow:none}
+.ch-hl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch-d[open] .ch-hl{white-space:normal;font-weight:600;display:block;-webkit-line-clamp:none}
+.ch-n{display:flex;gap:4px}.ch-n .chip{font-size:11px;padding:1px 8px}
+.ch-d[open] .chev{transform:rotate(180deg)}
+.ch-x{position:relative;padding:4px 16px 14px 94px;background:var(--hi);display:flex;flex-direction:column;gap:6px;font-size:12.5px;line-height:1.55}
+.ch-i{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:baseline}
+.ch-tag{font-size:11.5px;color:var(--accent-ink);background:var(--accentA);border-radius:5px;padding:0 6px;justify-self:start}
+.ch-tag.p{color:var(--warn);background:var(--warnA)}
+details.ch-more>summary{padding:10px 16px;border-top:1px solid var(--line);cursor:pointer}
+details.ch-more>summary:hover{background:var(--hi)}
+@media (max-width:760px){.ch-r{grid-template-columns:40px 10px minmax(0,1fr) 14px;gap:10px;padding:10px 12px}.ch-n{display:none}.ch-hl{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .ch-d::before{left:66px}.ch-x{padding:4px 12px 12px 12px}.ch-i{grid-template-columns:minmax(0,1fr);gap:2px}}
+/* 블로그 아코디언 — 줄을 누르면 그 블로그의 검색 누락·blockType 7일(크론은 아래 크론 칸, NBLOG-719). NBLOG-721 부터 꺼짐(EXPAND) — 줄 = div.brow, 내용은 상태 칩 말풍선 */
+.brow{border-top:1px solid var(--line)}
+div.brow>.row{border-top:0}
+div.brow.miss>.row{background:var(--badA);box-shadow:inset 4px 0 0 var(--bad)}
+button.chip{border:0;font-family:inherit;cursor:pointer}button.chip:focus-visible{outline:2px solid var(--accent-ink);outline-offset:1px}button.chip.on{box-shadow:0 0 0 1px currentColor}   /* 상태 칩 = 말풍선 단추(NBLOG-721) */
+.wtip .mh{font-size:12px;font-weight:600;color:var(--bad)}.wtip .mh~.li a{color:var(--bad)}
+details.brow>summary{list-style:none;cursor:pointer}
+details.brow>summary::-webkit-details-marker{display:none}
+details.brow>summary .row{border-top:0}
+details.brow>summary:hover{background:var(--hi)}
+details.brow[open]>summary{background:var(--hi)}
+details.brow[open]{background:var(--hi)}   /* 펼친 내용(.bx 최대 1100px) 오른쪽 빈 곳도 같은 면(NBLOG-707) */
+/* 펼친 줄 — 1칸(폭 760px — 칩이 제목 옆에). 크론 목록·크론 실패 줄은 크론 칸과 겹쳐 지웠다(NBLOG-707·719) */
+.bx{padding:4px 20px 8px 98px;max-width:760px;background:var(--hi);font-size:12.5px}
+.bx .li{grid-template-columns:38px minmax(0,1fr) auto;gap:8px;padding:2px 0;border-top:0;font-size:12.5px}
+.bx .li .tm{display:block;font-size:11.5px}
+.bx .li .chip{padding:0 7px;font-size:11px}
+.bx .lbl{font-size:11.5px;color:var(--mute);font-weight:500;margin:4px 0 1px}
+.bx .lbl .ok{font-weight:400;margin-left:8px;white-space:nowrap}
+.chev{flex:none;width:14px;height:14px;color:var(--mute);transition:transform .15s}
+/* 검색 누락 블로그 — 붉은 면 + 왼쪽 굵은 선, 상태 칸 칩 하나(NBLOG-647), 펼치면 누락 글 */
+details.brow.miss>summary{background:var(--badA);box-shadow:inset 4px 0 0 var(--bad)}
+details.brow.miss>summary:hover,details.brow.miss[open]>summary{background:rgba(244,138,154,.2)}
+.bname .chip{margin-left:8px;padding:1px 8px;vertical-align:1px}
+.bx .missl .li{color:var(--bad);grid-template-columns:84px minmax(0,1fr) auto}
+.bx .missl .li a{color:var(--bad)}
+.bx .missl .lbl{color:var(--bad)}
+details.brow[open] .chev{transform:rotate(180deg)}
+@media (max-width:760px){.bx{padding:4px 14px 8px}}
+/* 폰 줄 — 이름|상태, 방문자|목표, 오늘 글, 오늘 클립 네 줄(NBLOG-515·532) */
+@media (max-width:760px){#blogs .row{gap:8px 12px;padding:12px 14px}#blogs .row .bn{grid-column:1;grid-row:1;min-width:0}#blogs .row>div:last-child{grid-column:2;grid-row:1;justify-self:end}
+  #blogs .row .c-spark{grid-column:1;grid-row:2;margin-left:0}#blogs .row .c-goal{grid-column:2;grid-row:2;align-self:center}#blogs .row .c-segs{grid-column:1 / -1;grid-row:3}
+  #blogs .chip{font-size:11px;padding:1px 7px}#blogs .gd svg{width:34px;height:34px}
+  #blogs .bn>div:last-child{min-width:0}#blogs .bname,#blogs .brole{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+/* Needs Attention — 칸 모양은 자료마다, 면·점·글자 규칙은 하나(.ck 와 같은 면) */
+#checks{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));align-items:start}
+.na{background:var(--panel);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.na.bad{background:var(--badA)}
+.na.wide{grid-column:span 2}
+.na-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.na-n{font-size:13px;font-weight:600}
+.na-v{font-size:13px;color:var(--mute)}
+.na.bad .na-v{color:var(--bad);font-weight:600}
+.na-h .sm{margin-left:auto}
+.na-d{font-size:12px;color:var(--mute)}
+.na-l{display:flex;flex-direction:column;gap:2px}
+.na-l.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.na-i{display:grid;grid-template-columns:8px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:30px;font-size:13px}
+.na-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.na-m{font-size:12px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.na-i.bad .na-t,.na-i.bad .na-m{color:var(--bad)}
+.na-i.bad .na-m{grid-column:2 / -1;margin-top:-8px;white-space:normal}   /* 실패 줄은 이름을 자르지 않고 원인을 아래 줄에 */
+.dot.info{background:var(--accent)}
+.gbar{height:4px;border-radius:2px;background:var(--line);margin-top:4px;overflow:hidden;min-width:80px}.gbar i{display:block;height:100%;background:var(--accent)}
+.chip.info{color:var(--accent-ink);background:var(--accentA)}
+#goals td{vertical-align:top}
+/* Blogs 표 — 칸 너비 고정 + 넘치면 가로 스크롤(NBLOG-510) */
+#blogs{overflow-x:auto}
+/* 막대 묶음은 화면 폭과 무관하게 150px — 칸이 1fr 라 태블릿에서 막대가 3px 로 얇아졌다. 폭 하한은 줄(details·머리 줄)에 줘서 가로 스크롤해도 배경·선이 끝까지 */
+@media (min-width:761px){#blogs .row{grid-template-columns:222px minmax(260px,1fr) 96px minmax(268px,.9fr) 168px 136px 130px;gap:14px}#blogs .c-clip>div{width:100%}#blogs>.row.hd,#blogs>.brow{min-width:1404px}#blogs .c-spark{margin-left:12px}#blogs .bars{flex:none;width:150px;max-width:none}#blogs .brole{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#blogs .bn>div:last-child{min-width:0}}
+#blogs .c-spark{align-items:center;height:auto}   /* 공용 .spark(다른 차트, 아래 정렬·56px)가 덮어 그래프가 아래로 치우쳤다(NBLOG-520) */
+.bname .tp{font-weight:400;font-size:12px;color:var(--mute);margin-left:4px}
+/* 목표 — 방문자·애드포스트 7일 평균 / 목표(도넛, NBLOG-512 · 예전 Goals 표) */
+.c-goal{display:flex;gap:10px;flex-wrap:nowrap}
+.gd{flex:none;min-width:40px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;line-height:1.2;color:var(--mute);white-space:nowrap}
+.gd svg{width:38px;height:38px;flex:none}
+.gd .gt{fill:none;stroke:var(--track);stroke-width:4}
+.gd .gv{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round}
+.gd.hit .gv{stroke:var(--ok)}   /* 달성 — 공용 카드 .met(배경·패딩)과 이름이 겹쳐 링 칸이 커지던 것(NBLOG-740) */
+.gd text{fill:var(--ink);font-size:9.5px;font-weight:600;text-anchor:middle;font-family:"HUB Mono",monospace}
+.gd.nil text{fill:var(--mute);font-weight:400}
+#blogs .chip{white-space:nowrap}
+/* 발행 현황 7칸(NBLOG-689, 시안 '발행 현황 B1 확정') — 칸 숫자 = 그날 발행 + 예약, 진하기 0·1·2·3·4·5~6·7~8·9+(하루 최대 10건, NBLOG-737), 오늘 = 청록 테두리, 노란 배지 = 임시저장 */
+.wk{display:flex;flex-direction:column;gap:3px;width:100%}   /* 7칸이 칸 폭을 나눠 가짐(사용자 2026-12-16, NBLOG-696) */
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dy{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;border:0;border-radius:6px;background:none;color:var(--ink);font:inherit;cursor:pointer}
+.dy:focus-visible{outline:2px solid var(--accent-ink);outline-offset:1px}
+.bt{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:26px;border-radius:6px;font-size:13px;font-weight:700;box-sizing:border-box;background:var(--hi);color:var(--ink)}
+.bt.l0{background:none;box-shadow:inset 0 0 0 1px var(--line2);color:var(--mute);font-weight:400}
+/* 숫자는 모든 단계 밝은 글자(--ink) — 배경은 패널색에 섞은 불투명색이라 검색 누락 줄(붉은 면) 위에서도 대비 4.5:1 이상, 40% 가 상한 — 단계 사이 진하기 차이(OKLab ΔE)를 고르게(NBLOG-737) */
+.bt.l1{background:color-mix(in srgb,var(--accent) 6%,var(--panel))}
+.bt.l2{background:color-mix(in srgb,var(--accent) 12%,var(--panel))}
+.bt.l3{background:color-mix(in srgb,var(--accent) 17%,var(--panel))}
+.bt.l4{background:color-mix(in srgb,var(--accent) 23%,var(--panel))}
+.bt.l5{background:color-mix(in srgb,var(--accent) 29%,var(--panel))}   /* 5~6건 */
+.bt.l6{background:color-mix(in srgb,var(--accent) 34%,var(--panel))}   /* 7~8건 */
+.bt.l7{background:color-mix(in srgb,var(--accent) 40%,var(--panel))}   /* 9건+ */
+.bt.rest{background:repeating-linear-gradient(135deg,var(--line2) 0 3px,var(--panel) 3px 6px);color:var(--ink)}   /* '-' = 숫자와 같은 글꼴(한글 '휴' 대신, NBLOG-696) */
+.dy:hover .bt,.dy.on .bt{box-shadow:0 0 0 2px var(--ink)}
+.dy.today .bt{box-shadow:0 0 0 2px var(--accent)}
+.dy.today:hover .bt,.dy.today.on .bt{box-shadow:0 0 0 2px var(--accent),0 0 0 4px var(--ink)}
+.dl{font-size:10.5px;line-height:1.1;color:var(--mute)}
+.dbg{position:absolute;top:-9px;right:-3px;min-width:15px;height:15px;padding:0 3px;box-sizing:border-box;border-radius:8px;background:var(--warn);color:var(--side);font-size:10px;font-weight:700;line-height:15px;text-align:center;box-shadow:0 0 0 2px var(--panel)}
+.wtip{position:fixed;z-index:1001;width:290px;padding:10px 12px;border-radius:10px;background:var(--side);box-shadow:0 0 0 1px var(--line2),0 12px 28px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:6px;box-sizing:border-box}
+.wtip .th2{font-size:12px;font-weight:600;color:var(--ink)}
+.wtip .li{display:grid;grid-template-columns:40px 50px minmax(0,1fr);gap:6px;align-items:center;font-size:12px;padding:0;border:0}
+.wtip .li .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.wtip .li.dr{grid-template-columns:84px minmax(0,1fr)}
+.wtip .chip{font-size:11px;padding:1px 7px;justify-content:center}
+.wtip .nt{font-size:12px;color:var(--mute)}
+.wtip .dh{margin-top:4px;padding-top:6px;border-top:1px solid var(--line);font-size:12px;font-weight:600;color:var(--warn)}
+@media (max-width:760px){#blogs .days{gap:6px}#blogs .bt{height:32px;font-size:15px}}
+.c-rev{font-size:12.5px;line-height:1.6;white-space:nowrap}
+.c-rev .rl{color:var(--mute)}
+/* 오늘 클립 — 영상·게시물 점 하나씩(NBLOG-532). 폰은 오늘 글 아래 한 줄 */
+.c-clip{font-size:12px;line-height:1.7;white-space:nowrap}
+.c-clip>div{display:flex;align-items:center;gap:6px}
+.c-clip .rl{color:var(--mute)}
+.c-clip .nil{color:var(--mute)}
+.c-clip .c7{margin-left:auto;padding-left:10px;text-align:right;color:var(--accent-ink);font-weight:600}.c-clip .c7 small{font-size:11px;font-weight:400;color:var(--mute);margin-left:2px}   /* 7일 조회 — 오른쪽 끝 정렬(OPS-712) */
+@media (max-width:760px){#blogs .row .c-clip{grid-column:1 / -1;grid-row:4;display:flex;gap:16px}}
+#ops{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1.1fr) minmax(0,1fr);gap:12px;align-items:start;margin-top:16px}   /* 크론 | 로그인 | 클립 자동 업로드(사용자 2026-11-25, NBLOG-521 · 임시저장 칸 지움 NBLOG-707) */
+.ops-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.cm-wrap{overflow-x:auto}
+.cm{border-collapse:separate;border-spacing:3px;font-size:12px;width:auto;min-width:0}
+.cm th,.cm td{border:0!important;padding:0 2px!important;line-height:1}
+.cm td{width:24px;min-width:24px}
+.cm th{font-weight:500;color:var(--mute);white-space:nowrap;padding:0 4px}
+.cm th.l{text-align:left;padding-right:4px!important}
+.cm thead .av{width:22px;height:22px;font-size:11px;border-radius:6px;margin:0 auto}
+.cm td{height:22px;text-align:center;border-radius:6px;background:var(--hi);cursor:default}
+.cm td.cm-n{background:transparent}
+.cm td.cm-bad{background:var(--badA);box-shadow:inset 0 0 0 1px var(--bad)}
+.cm td.cm-warn{background:var(--warnA)}
+.cm td .dot{display:inline-block}
+.cm-body{display:flex;gap:28px;align-items:flex-start}   /* 표와 공용 목록 사이(NBLOG-528) */
+.cm-side{flex:1 1 140px;min-width:130px;padding-left:20px;border-left:1px solid var(--line)}
+.cm-wrap>.na-d,.cm-side>.na-d{margin-bottom:6px}
+.cm-side .na-i{grid-template-columns:8px minmax(0,1fr);gap:7px;min-height:24px;font-size:12.5px;cursor:default}
+.cm-side .na-t{white-space:nowrap}
+.cm-wrap{flex:none}
+.cm td.cm-n{color:var(--line2);font-size:11px;cursor:help}
+@media (max-width:760px){.cm-body{flex-direction:column;gap:16px}.cm-side{padding:14px 0 0;border-left:0;border-top:1px solid var(--line)}}
+.cm-shared{display:flex;flex-wrap:wrap;gap:6px}
+.cm-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:6px;background:var(--hi);font-size:12px;cursor:default}
+.cm-chip.cm-bad{background:var(--badA);box-shadow:inset 0 0 0 1px var(--bad);color:var(--bad)}
+.cm td[data-tip]{cursor:pointer}
+#ops .na-i:not(.bad){grid-template-columns:8px minmax(96px,1fr) minmax(0,auto)}
+#ops .na-m{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:1100px) and (min-width:761px){#ops{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#ops>.na:first-child{grid-column:1 / -1}}
+#ops .na.wide{grid-column:auto}
+@media (max-width:760px){#ops{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.na.wide{grid-column:auto}.na-l.cols{grid-template-columns:minmax(0,1fr)}#checks{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>try{if((JSON.parse(localStorage.getItem("dash.lnb"))?.narrow??matchMedia("(max-width: 1100px)").matches)&&!matchMedia("(max-width: 760px)").matches)document.documentElement.dataset.lnb="narrow"}catch{}</script><!-- 축소 LNB 를 첫 페인트 전에(OPS-707) -->
+</head>
+<body data-page="naver-blog">
+<div class="app" id="app">
+<header class="hdr" id="hdr"></header>
+<div class="scrim" id="scrim"></div>
+<div class="body">
+  <div class="side" id="side"></div>
+  <div class="content">
+  <main class="main" id="main">
+    <div class="head">
+      <div><h1>Naver</h1><div class="sub"><span id="sub">불러오는 중…</span></div></div>
+    </div>
+    <div id="errors"></div>
+    <nav class="tabs ptabs" aria-label="섹션"><a class="tab" href="#sec-overview">Overview</a><a class="tab" href="#sec-runs" data-group="sec-runs sec-comp sec-vers">Pipelines</a><a class="tab" href="#sec-benchmark" data-group="sec-benchmark sec-bmday">Benchmark</a><a class="tab" href="#sec-adpost">AdPost</a><a class="tab" href="#sec-shopping">Shopping Connect</a><a class="tab" href="#sec-clip">Naver Clip</a><a class="tab" href="#sec-insight">Insights</a><a class="tab" href="#sec-flow">Keyword Flow</a><a class="tab" href="#sec-labs" data-group="sec-labs sec-topbest">Labs</a></nav>
+    <nav class="tabs ptabs subtabs" aria-label="Pipelines" data-group="sec-runs sec-comp sec-vers" hidden><a class="tab" href="#sec-runs">Runs</a><a class="tab" href="#sec-comp">Composition</a><a class="tab" href="#sec-vers">Versions</a></nav>
+    <nav class="tabs ptabs subtabs" aria-label="Benchmark" data-group="sec-benchmark sec-bmday" hidden><a class="tab" href="#sec-benchmark">Weekly</a><a class="tab" href="#sec-bmday">Daily TOP20</a></nav>
+    <nav class="tabs ptabs subtabs" aria-label="Labs" data-group="sec-labs sec-topbest" hidden><a class="tab" href="#sec-labs">Keyword</a><a class="tab" href="#sec-topbest">주제별 Best 5</a></nav>   <!-- 키워드 발굴 항목 묶음 — 항목 추가 = section 하나 + 여기·Labs 탭 data-group 에 id 하나 -->
+    <section id="sec-overview">
+      <div id="needbox"><div class="sec"><span class="st">Needs Attention <span class="mono" id="needn"></span></span><span class="sm" id="needsplit"></span></div>
+      <div class="checks" id="checks" style="margin-bottom:28px"></div></div>
+      <div class="sec" style="margin-top:28px"><span class="st">Blogs<span id="uvhelp"></span></span><span class="sm"><button type="button" class="tab" id="blogsall" style="padding:2px 10px;margin-right:8px">모두 펼치기</button><span id="blogsat"></span></span></div>
+      <div class="box" id="blogs"></div>
+      <div id="ops"></div>
+    </section>
+    <section id="sec-adpost">
+      <div class="sec"><span class="st">AdPost</span><span class="sm" id="adpostat">애드포스트 수입 보고서와 같은 값 · 어제까지</span></div>
+      <div id="adpost"></div>
+    </section>
+    <section id="sec-shopping">
+      <div class="sec"><span class="st">Shopping Connect</span><span class="sm">블로그별 예상 수익(구매 확정 전) · 어제까지</span></div>
+      <div id="shoprev"></div>
+      <div class="sec" style="margin-top:16px"><span class="st">Recent Shopping Connect Posts</span><span class="sm">14일 · 상품별 수익은 글 단위로 나뉘지 않음 · <span id="scpostsat"></span></span></div>
+      <div class="box" id="scposts"></div>
+    </section>
+    <section id="sec-clip">
+      <div class="sec"><span class="st">Clip Plan</span><span class="sm" id="clipat"></span></div>
+      <div class="box scroll" style="margin-bottom:28px"><table style="white-space:nowrap"><thead><tr><th class="l">블로그</th><th class="l">클립 채널</th><th class="l">영상(판다랭크)</th><th class="l">게시물(host-c 자동 업로드)</th><th>이번 달 게시물 /15</th><th>올릴 대기</th><th class="l">메모</th></tr></thead><tbody id="clipplan"></tbody></table></div>
+      <div class="sec"><span class="st">Naver Clip</span><span class="sm">판다랭크 AI 숏폼 · 반응 좋은 정보 글 → 그 블로그의 클립 채널 · 채널당 하루 1건 · <span id="icat"></span></span></div>
+      <div class="box scroll"><table style="white-space:nowrap"><thead><tr><th class="l">채널</th><th>오늘</th><th>정보형 클립</th><th>전체 클립</th><th>팔로워</th><th>7일 조회(채널)</th><th>검색 밖 조회</th><th>정보태그 클릭</th><th>수익화 조건(90일 조회 · 팔로워)</th><th class="l">마지막 업로드</th></tr></thead><tbody id="icsum"></tbody></table></div>
+      <div class="two" style="margin-top:16px">
+        <div><div class="sec"><span class="st">Recent Clips</span><span class="sm">최근 올린 순 · 조회는 하루 1번 갱신</span></div><div class="box" id="icrecent"></div></div>
+        <div><div class="sec"><span class="st">Where Plays Come From</span><span class="sm">7일 · 유입처별 조회</span></div><div class="box" id="icentry"></div></div>
+      </div>
+      <div class="note">판정: '검색 밖 조회'(추천 피드·프로필 등)가 늘어야 클립이 스스로 도달하는 것. 2주·15건 뒤 계속 여부 판정(NBLOG-411). 클립마다 AI 활용 표시·원 블로그 글 링크·노출 상태를 확인해 셋 다 맞으면 ✓. 판다랭크 상품 클립은 11/16 중단(효과 없음). 수익화 조건 80%(90일 240만)를 넘으면 디스코드로 신청 알림 — 90일 조회는 재생 수라 실제 유효조회보다 클 수 있고, AI 대부분 생성 클립 조회는 유효조회에서 빠질 수 있음(고객센터 24457).</div>
+    </section>
+    <section class="perf" id="sec-insight">
+      <div>
+        <div class="sec"><span class="st">Trend Fit</span><span class="sm" id="fitmeta">우리 키워드가 홈판 트렌드 TOP 20 을 따라가나 · 최근 7일</span></div>
+        <div class="box" id="fit"></div>
+      </div>
+      <div>
+        <div class="sec"><span class="st">Blog Goals <span class="mono" id="goaln"></span></span><span class="sm" id="goalmeta">블로그마다 하루 방문자 1,000 · 애드포스트 5,000원 · 어제까지 7일 평균</span></div>
+        <div class="bg-grid" id="bgoals"></div>
+      </div>
+      <div>
+        <div class="sec"><span class="st">AdPost Coach</span><span class="sm" id="sugmeta">blog-a 하루 1만 원 · 매일 11:30 · 월요일 주간 회고 · 1일 월간 회고</span></div>
+        <div class="box coach" id="coachgoal"></div>
+        <div class="sugs" id="sugs"></div>
+        <div class="box coach" id="coachmore"></div>
+      </div>
+      <div id="pastbox" hidden>
+        <div class="sec"><span class="st">Coach History</span><span class="sm" id="pastmeta"></span></div>
+        <div class="box" id="coachpast"></div>
+      </div>
+      <div>
+        <div class="sec"><span class="st">Search Query Share · weekly</span><span class="sm" id="qcmeta">크리에이터 어드바이저 유입 검색어 경쟁력</span></div>
+        <div class="box scroll"><table><thead><tr><th class="l">검색어</th><th>내 점유</th><th>상위 평균</th><th>전체 평균</th></tr></thead><tbody id="qc"></tbody></table></div>
+        <div class="note">그 검색어로 들어온 조회 중 내 블로그 몫(%) — 상위 평균의 절반이 안 되면 같은 질문을 더 잘 답한 새 글 후보(발행된 blog-a 글은 고치지 않는다)</div>
+      </div>
+      <div>
+        <div class="sec"><span class="st">Home Feed Lessons</span><span class="sm" id="trendmeta">크리에이터 어드바이저 메인 유입 트렌드</span></div>
+        <div class="box" id="trend"></div>
+      </div>
+      <div>
+        <div class="sec"><span class="st">Post Comparison</span><div class="tabs" id="tabs"></div></div>
+        <div class="box scroll"><table><thead><tr><th class="l" id="axisname"></th><th>글</th><th>7일 조회 평균</th><th>검색 유입</th><th>홈판 유입</th></tr></thead><tbody id="cmp"></tbody></table></div>
+        <div class="note" id="cmpnote"></div>
+      </div>
+    </section>
+    <section id="sec-flow"><div id="kflow"></div></section>
+    <section id="sec-labs"><i id="sec-lab" hidden></i><div class="ca-src" id="labsrc"></div><div id="klab"></div><div id="advisor" hidden></div></section>   <!-- #sec-lab = 옛 Keyword Lab 주소, Labs 로 연다 -->
+    <section id="sec-topbest"><div id="topbest"></div></section>   <!-- 주제별 Best 5(OPS-758) -->
+    <section id="sec-runs"><div id="runs"></div></section>
+    <section id="sec-comp"><div id="comp"></div></section>
+    <section id="sec-vers"><div id="vers"></div></section>
+    <section id="sec-benchmark">
+      <div>
+        <div class="sec"><span class="st">Category Mix</span><span class="sm" id="bm-mixat"></span></div>
+        <div class="box bm-mix" id="bm-mix"></div>
+      </div>
+      <div>
+        <div class="sec"><span class="st">Winning Patterns</span><span class="sm" id="bm-patat"></span></div>
+        <div class="bm-pat" id="bm-pat"></div>
+      </div>
+      <div>
+        <div class="sec"><span class="st">Blog Comparison <span class="sm" id="bm-listat" style="font-weight:400"></span></span><div class="tabs" id="bm-cats"></div></div>
+        <div class="bm-leg" style="margin-bottom:8px">구성 띠(대표 글 위→아래)
+          <span><i style="background:var(--ctl);width:12px"></i>글(길이 = 줄 수)</span><span><i style="background:var(--cat-2);width:6px"></i>사진</span>
+          <span><i style="background:var(--cat-3)"></i>인용구</span><span><i style="background:var(--ink)"></i>소제목·큰 글씨</span>
+          <span><i style="background:var(--cat-1)"></i>링크 카드</span><span><i style="background:var(--line2);height:2px;width:10px"></i>구분선</span> · 행을 누르면 TOP20 글·본문 해설·블록 순서·방문</div>
+        <div class="box scroll" id="bm-list"></div>
+        <button type="button" class="tab" id="bm-more" hidden></button>
+        <div class="note">크리에이터 어드바이저 메인 유입 트렌드(전체 블로그 공통) 최근 7일 · 블로그 정보는 비로그인 공개 페이지 · 방문은 네이버 공개 방문자 수가 최근 5일만 주어 완결 4일 평균, 비공개 블로그는 오늘 지금까지 방문만 · 본문 구성은 블로그별 TOP20 최고 순위 글 1개 기준(40자 이하 인용구 = 소제목, 1~2줄 큰 글씨·전부 굵은 줄 = 큰 글씨 소제목)</div>
+      </div>
+      <div>
+        <div class="sec"><span class="st">Saved Blogs <span class="sm" id="bm-savedat" style="font-weight:400"></span></span><div class="tabs" id="bm-stopics"></div></div>
+        <div class="box scroll" id="bm-saved"></div>
+        <div class="note">직접 고른 블로그(Claude 에게 요청해 추가·삭제) · 대표 글 = 최근 24건 중 공감 최다 · 2시간마다 갱신</div>
+      </div>
+    </section>
+    <section id="sec-bmday"><div id="bm-day"></div></section>   <!-- Benchmark › Daily TOP20(OPS-759) -->
+  </main>
+  </div>
+</div>
+</div>
+<script src="/assets/common.js"></script>
+<script src="/assets/revenue.js"></script>
+<script src="/assets/adpost.js"></script>
+<script src="/assets/keyword-flow.js"></script>
+<script src="/assets/keyword-lab.js"></script>
+<script src="/assets/advisor.js"></script>
+<script src="/assets/topic-best.js"></script>
+<script src="/assets/runs.js"></script>
+<script src="/assets/pipeline.js"></script>
+<script src="/assets/benchmark.js"></script>
+<script>
+const AXES = [["blog", "블로그"], ["line", "라인"], ["kind", "글 유형"], ["rank", "판다랭크 순위"], ["competition", "경쟁"]];
+const OWN = {"blog-a": "본인", "blog-b": "본인", "blog-c": "소유자B", "blog-d": "소유자C", "blog-e": "소유자C", "blog-f": "소유자D", "blog-g": "소유자D", "blog-h": "소유자D"};   // 블로그 명의 — AdPost·쇼핑커넥트 블로그 고르기 소제목(OPS-741)
+const AV = {"blog-a": "var(--cat-1)", "blog-b": "var(--cat-3)", "blog-c": "var(--cat-2)", "blog-d": "var(--cat-4)", "blog-e": "var(--cat-5)", "blog-f": "var(--cat-7)", "blog-g": "var(--nav-4)", "blog-h": "var(--cat-6)"}   // cloud 밝은 회백 · blog-h 자두색(마젠타) — blog-a 파랑과 안 겹치게(사용자 2026-11-25);
+// 글 상태 = 네이버에서의 실제 상태(build.py stage·stage_note). 임시저장 = 네이버 에디터 임시저장(봇이 예약 크론에서 예약 발행)
+const STAGE = {"Draft": "warn", "Published": "ok", "Publishing": "", "Scheduled": "", "Not Found": "bad"};   // 표시 영어(사용자 2026-11-06)
+const stageChip = p => `<span class="chip ${STAGE[p.stage] || ""}">${esc(p.stage)}</span>`;
+const openBlogs = new Set();   // 열어 둔 블로그 — 10초 재조회로 다시 그려도 유지
+let data = null, sugs = null, axis = "rank";
+
+const won = n => n == null ? "—" : n.toLocaleString("ko-KR");
+
+// Needs Attention — 칸마다 그 자료에 맞는 모양(크론 = 전부 나열, 로그인 = 유지해야 하는 것 하나하나)
+const NA_ORDER = ["cron", "login", "clip_auto"];
+const naHead = (c, extra = "") => `<div class="na-h"><span class="dot ${c.level}"></span><span class="na-n">${esc(c.name)}</span><span class="na-v mono">${esc(c.value)}</span>${extra}</div>`;
+const naItem = (lv, name, note, extra = "") => `<div class="na-i ${lv}"><span class="dot ${lv}"></span><span class="na-t">${esc(name)}</span><span class="na-m">${esc(note)}</span>${extra}</div>`;
+// onlyBad = Needs Attention(알림) — 빨간불 항목만. 아니면 Blogs 아래 운영 현황 칸(전부, NBLOG-510)
+const todayMD = new Date().toLocaleDateString("en-CA", {timeZone: "Asia/Seoul"}).slice(5).replace("-", "/") + " ";   // 오늘 날짜는 시각만(NBLOG-521)
+function naCard(c, onlyBad = false) {
+  const box = (cls, body, sub = "") => `<div class="na ${c.level}${cls}" id="${onlyBad ? "na" : "ck"}-${esc(c.key)}">${naHead(c, sub)}${body}</div>`;
+  if (c.key === "clip_auto" && c.items)
+    return box("", `<div class="na-d">host-c 에뮬레이터 클립 크리에이터 앱 · 채널당 하루 1건</div><div class="na-l">${c.items.filter(x => !onlyBad || x.level === "bad").map(x => naItem(x.level, "@" + x.channel, x.note)).join("")}</div>`);
+  if (c.key === "cron" && !onlyBad) {   // 기능(세로) × 블로그(가로) — 크론 프로그램 이름이 아니라 하는 일로 묶는다(사용자 2026-11-25, NBLOG-524). 공용은 오른쪽 세로 목록
+    const blogs = data.blogs.map(b => b.id), lvOf = x => x.paused ? "warn" : x.ok ? "ok" : "bad";
+    const PROG = {"adpost.adpost_auto": "정보글 쓰기·발행(blog-a 프로그램)", "shopping_connect.shopping_connect_auto": "쇼핑커넥트 글 쓰기·발행",
+      "homefeed.homefeed_auto": "글 쓰기·발행(검색 칸·홈판 칸 공용 프로그램 — 이름만 '홈판')", "clip.info_clip": "클립 채널 통계", "clip.panda_clip": "판다랭크 클립 영상 만들기·올리기"};
+    const FUNC = [["글 쓰기·발행", ["adpost.adpost_auto", "shopping_connect.shopping_connect_auto", "homefeed.homefeed_auto"], ""],
+      ["조회수 수집", ["monitoring.track_views"], ""],
+      ["애드포스트 수익", ["monitoring.track_adpost_revenue"], "애드포스트 미승인 — 승인되면 수집 시작"],
+      ["쇼핑커넥트 수익", ["monitoring.track_shopping_connect_revenue"], "쇼핑커넥트 라인 없음"],
+      ["클립 영상", ["clip.info_clip", "clip.panda_clip"], "정보 클립 채널 없음(blog-a·blog-d·blog-e 만)"],
+      ["클립 게시물 카드", ["clip.post_clip"], "클립 게시물 채널 없음(blog-a·blog-d·blog-e·blog-c 만)"]];
+    const line = x => `${PROG[x.mod] || x.name.split(" · ")[0]}: ${x.why ? `${x.why} · 마지막 ${x.last || "기록 없음"}` : x.ok ? `마지막 ${x.last || "—"} ✓` : x.fail || `제시간 실행 없음 · 마지막 ${x.last || "기록 없음"}`} · 다음 ${x.next || "—"}`;
+    const cell = (f, b) => { const xs = data.crons.filter(y => y.blog === b && f[1].includes(y.mod));
+      if (!xs.length) return `<td class="cm-n" data-tip="${esc(`${b} · ${f[0]}\n${f[2] || "해당 없음"}`)}">–</td>`;
+      const lv = xs.some(x => lvOf(x) === "bad") ? "bad" : xs.some(x => lvOf(x) === "warn") ? "warn" : "ok";
+      return `<td class="cm-${lv}" data-tip="${esc(`${b} · ${f[0]}\n` + xs.map(line).join("\n"))}" tabindex="0"><span class="dot ${lv}"></span></td>`; };
+    const shared = data.crons.filter(x => !x.blog), nbad = data.crons.filter(x => !x.ok).length;
+    return box(" wide", `<div class="cm-body"><div class="cm-wrap"><div class="na-d">블로그별</div><table class="cm"><thead><tr><th></th>${blogs.map(b => `<th data-tip="${esc(b)}"><span class="av" style="background:${AV[b] || "var(--dim)"}">${esc(b[0].toUpperCase())}</span></th>`).join("")}</tr></thead>
+      <tbody>${FUNC.map(f => `<tr><th class="l">${esc(f[0])}</th>${blogs.map(b => cell(f, b)).join("")}</tr>`).join("")}</tbody></table></div>
+      <div class="cm-side"><div class="na-d">공용</div><div class="na-l">${shared.map(x => `<div class="na-i ${lvOf(x)}" data-tip="${esc(line(x))}"><span class="dot ${lvOf(x)}"></span><span class="na-t">${esc(x.name)}</span></div>`).join("")}</div></div></div>`,
+      `<span class="sm">${nbad ? `실패 ${nbad} · 빨간 칸을 누르거나 올리면 사유` : "모두 제시간 실행"}</span>`);
+  }
+  if (c.key === "cron") {
+    const cr = [...data.crons].sort((a, b) => a.ok - b.ok).filter(x => !onlyBad || !x.ok), nbad = cr.filter(x => !x.ok).length;
+    // 실패 사유 = build.py 가 준 것(⛔ 줄) 그대로 — 예전엔 늘 '제시간 실행 없음'이라 적어 실제 사유를 가렸다(2026-11-06)
+    return box(" wide", `<div class="na-l cols">${cr.map(x => naItem(x.ok ? "ok" : "bad", x.name, x.ok ? `${(x.last || "—").replace(todayMD, "")} ✓` : x.fail || `제시간 실행 없음 · 마지막 ${x.last || "기록 없음"}`)).join("")}</div>`,
+      `<span class="sm">${nbad ? `실패 ${nbad} · 오늘 회차 중 하나라도 ⛔·제시간 성공 줄 없음` : "모두 제시간 실행"}</span>`);
+  }
+  if (c.key === "login" && c.items)
+    return box("", `<div class="na-l">${c.items.filter(x => !onlyBad || x.ok === false).map(x => naItem(x.info ? "info" : x.ok ? "ok" : x.ok === false ? "bad" : "warn", x.name, x.note)).join("")}</div>`);
+  return ckCard(c);
+}
+const CHEV = `<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 9h13L12 16.5z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>`;
+const pct = n => n == null ? "—" : n + "%";
+
+async function load() {
+  const all = await loadAll();
+  data = all["naver-blog"];
+  if (data.error) {
+    $("checks").innerHTML = checksOf(data).map(c => ckCard(c)).join(""); showMain();   // 못 읽음 = 배너 대신 Needs Attention '데이터' 항목(NBLOG-720)
+    $("needbox").hidden = false; $("needn").textContent = 1; $("needn").style.color = "var(--bad)";
+    return;
+  }
+  try { sugs = await (await fetch("data/suggestions.json", {cache: "no-store"})).json(); } catch (e) { sugs = null; }
+  render();
+}
+
+// 발행 현황 7칸(NBLOG-689, 시안 '발행 현황 B1 확정') — 칸 숫자 = 그날 발행 + 예약(build.py week_cells), 오늘 칸 노란 배지 = 임시저장(0건이면 없음, 못 읽으면 ?, NBLOG-703)
+let WK = {}, ST = {}, wkPin = "", wkHov = "";   // ST = 상태 칩 말풍선(블로그 id → html, NBLOG-721) — 같은 말풍선 장치를 칩(data-wk="st|id")도 씀
+const md = iso => `${+iso.slice(5, 7)}/${+iso.slice(8, 10)}`;
+const wkInfo = w => w ? `<button type="button" class="help" data-tip="${esc(`${md(w.days[0].date)} ~ ${md(w.days[6].date)}, 오늘부터 7일`)}" aria-label="발행 현황 날짜 범위"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>` : "";
+const wkCell = b => {
+  const w = b.week;
+  if (!w) return "";
+  const nd = w.drafts?.length || 0, dq = w.drafts == null;   // 임시저장함 못 읽음 = '?' 배지(0건과 구별, NBLOG-703)
+  const dtx = dq ? `임시저장 확인 불가 — ${at(w.drafts_at, "시도")}` : `임시저장 ${nd}건 · ${at(w.drafts_at, "확인")}`;
+  return `<div class="wk"><div class="days" role="group" aria-label="${esc(b.id)} 발행 현황">${w.days.map((d, i) => {
+    const lv = d.n == null ? "l0" : `l${d.n < 5 ? d.n : d.n < 7 ? 5 : d.n < 9 ? 6 : 7}`;   // 1·2·3·4·5~6·7~8·9+ (NBLOG-737)
+    const dn = i ? d.drafts?.length || 0 : nd, dqi = !i && dq, tx = i ? `임시저장 ${dn}건 · ${at(w.drafts_at, "확인")}` : dtx;   // 내일~ 칸 = 발행 예정일이 그날인 임시저장(NBLOG-736)
+    return `<button type="button" class="dy${i ? "" : " today"}" data-wk="${esc(b.id)}|${i}" aria-label="${esc(`${md(d.date)} (${d.dow}) ${d.rest ? "휴식" : d.n == null ? "확인 불가" : `글 ${d.n}건`}${dn || dqi ? ` · ${tx}` : ""}`)}"><span class="bt mono ${d.rest ? "rest" : lv}" aria-hidden="true">${d.rest ? "-" : d.n ?? "?"}${dn || dqi ? `<span class="dbg mono" title="${esc(tx)}">${dqi ? "?" : dn}</span>` : ""}</span><span class="dl">${d.dow}</span></button>`;
+  }).join("")}</div></div>`;
+};
+const wkTip = (id, i) => {
+  const w = WK[id], d = w?.days[i];
+  if (!d) return "";
+  const li = x => `<div class="li"><span class="mono">${esc(x.tm)}</span><span class="chip ${x.st === "발행" ? "ok" : "info"}">${esc(x.st)}</span><span class="t" title="${esc(x.title)}">${esc(x.title)}</span></div>`;
+  const rest = w.rest ? `휴식 중 ~${md(w.rest)} ${w.rest.slice(11, 16)}` : "";
+  const dl = xs => `<div class="dh">임시저장 ${xs.length}건 · ${esc(at(w.drafts_at, "확인"))}</div>${xs.map(x => `<div class="li dr"><span class="mono">${esc(x.at)}</span><span class="t" title="${esc(x.title)}">${esc(x.title)}</span></div>`).join("")}`;
+  return `<div class="th2">${md(d.date)} (${d.dow})${i ? "" : " 오늘"} · ${esc(id)}</div>`
+    + (d.n == null ? `<div class="nt">확인 불가 — ${esc(w.err || "")}</div>` : "")
+    + (d.rest ? `<div class="nt">${esc(rest)}</div>` : "")
+    + (d.items.length ? d.items.map(li).join("") : d.n === 0 && !d.rest ? `<div class="nt">글 없음</div>` : "")
+    + (i ? (d.drafts?.length ? dl(d.drafts) : "") : w.drafts == null ? `<div class="nt">임시저장 확인 불가 — ${esc(at(w.drafts_at, "시도"))}</div>`
+      : !w.drafts.length ? `<div class="nt">임시저장 없음 · ${esc(at(w.drafts_at, "확인"))}</div>`
+      : dl(w.drafts));
+};
+function wkShow() {   // 열 칸 = 고정(누름) 또는 올림(마우스). 말풍선은 body 에 fixed — 표 가로 스크롤 칸에 잘리지 않게
+  document.querySelector(".wtip")?.remove();
+  document.querySelectorAll("[data-wk].on").forEach(x => x.classList.remove("on"));
+  const k = wkPin || wkHov, el = k && document.querySelector(`[data-wk="${CSS.escape(k)}"]`);
+  if (!el) return;
+  el.classList.add("on");
+  const [id, i] = k.split("|"), tip = Object.assign(document.createElement("div"), {className: "wtip", innerHTML: id === "st" ? ST[i] : wkTip(id, +i)});
+  tip.setAttribute("role", "tooltip");
+  document.body.append(tip);
+  const r = el.getBoundingClientRect(), wk = el.closest(".wk")?.getBoundingClientRect();
+  if (innerWidth <= 760 && wk) Object.assign(tip.style, {left: `${wk.left}px`, width: `${wk.width}px`});
+  else tip.style.left = `${Math.max(8, Math.min(r.left, innerWidth - tip.offsetWidth - 8))}px`;
+  tip.style.top = `${r.bottom + 6 + tip.offsetHeight > innerHeight - 8 ? r.top - 6 - tip.offsetHeight : r.bottom + 6}px`;
+}
+(() => {
+  const HOVER = matchMedia("(hover: hover)");   // 폰은 올림 없음 — 터치(누름)로만
+  document.addEventListener("mouseover", e => { const b = HOVER.matches && e.target.closest?.("[data-wk]"); if (b && b.dataset.wk !== wkHov) { wkHov = b.dataset.wk; wkShow(); } });
+  document.addEventListener("mouseout", e => { if (wkHov && e.target.closest?.("[data-wk]") && !e.relatedTarget?.closest?.("[data-wk]")) { wkHov = ""; wkShow(); } });
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-wk]");
+    if (b) { e.preventDefault(); wkPin = wkPin === b.dataset.wk ? "" : b.dataset.wk; wkHov = ""; wkShow(); }   // 줄(summary) 펼침은 막는다
+    else if (wkPin && !e.target.closest(".wtip")) { wkPin = ""; wkShow(); }
+  });
+  addEventListener("scroll", () => { if (wkPin || wkHov) { wkPin = wkHov = ""; wkShow(); } }, true);
+})();
+function render() {
+  stamp(data);
+
+  const why = dataProblem(data), cs = attnOf(data);   // 화면 전체 오류도 배너 대신 Needs Attention 항목(NBLOG-720)
+  // 숫자 = 지금 손봐야 하는 고장만(bad). 할 일(warn)·진행(info)은 색으로만 다르게. 검색 누락은 Blogs 줄이 맡는다(where)
+  // Needs Attention = 알림 — 빨간불(bad)만, 없으면 칸째 숨김. 크론·로그인 전체는 Blogs 아래(NBLOG-510). 임시저장·블로그 읽기 칸은 Blogs 줄과 겹쳐 지웠다(NBLOG-707)
+  const shown = cs.filter(c => c.where !== "blogs"), ordered = NA_ORDER.flatMap(k => shown.filter(c => c.key === k)).concat(shown.filter(c => !NA_ORDER.includes(c.key)));
+  // blog_errors '<블로그>: <오류>' = 그 블로그만 못 읽음(NBLOG-706) — 화면에서 빨간불 항목으로 합친다. 디스코드도 간다(alerts.py blog_events, NBLOG-720)
+  const blogErr = (data.blog_errors || []).map(e => { const [b, ...r] = e.split(": "); return {key: "blog_err-" + b, name: b, value: "", level: "bad", detail: r.join(": ")}; });
+  const alerts = ordered.filter(c => c.level === "bad").concat(blogErr);
+  $("needbox").hidden = !alerts.length && !why;
+  $("needn").textContent = alerts.length || "";
+  $("needn").style.color = "var(--bad)";
+  $("needsplit").textContent = at(data.generated_at, "확인");
+  $("checks").innerHTML = alerts.map(c => naCard(c, true)).join("")
+    + (why ? `<div class="ck"><span class="d">아래 수치는 ${esc(data.generated_at.slice(5, 16).replace("T", " "))} 마지막 성공 자료</span></div>` : "");
+  // 운영 칸 — 왼쪽 넓게 크론·로그인(목록 2단), 오른쪽 클립 자동 업로드(NBLOG-515)
+  const wide = ["cron", "login"];
+  $("ops").innerHTML = `${ordered.filter(c => wide.includes(c.key)).map(c => naCard(c)).join("")}<div class="ops-side">${ordered.filter(c => !wide.includes(c.key)).map(c => naCard(c)).join("")}</div>`;
+
+  // 방문자 = 관리 통계 일별 UV 의 마지막 날(어제) — 설명은 칸 머리 ⓘ(폰은 머리 줄이 없어 Blogs 제목 옆)
+  const uvTip = `방문자 = 어제(${(data.blogs[0]?.uv_date || "").slice(5).replace("-", "/")}) 하루 방문자 수(네이버 관리 통계 UV). 막대 = 14일.\n4시간마다 수집 — ${data.blogs.map(b => `${b.name} ${at(b.visitors_ts, "")}`.trim()).join(" · ")}`;
+  $("uvhelp").innerHTML = helpHtml(uvTip, "m-only");
+  // 목표(블로그마다 하루 방문자·애드포스트, NBLOG-413) — 어제까지 7일 평균 ÷ 목표, 도넛(예전 Goals 표를 Blogs 로, NBLOG-512)
+  const G = data.goals, gRow = id => G && G.rows.find(r => r.blog === id);
+  const kn = n => n == null ? "—" : n >= 10000 ? +(n / 10000).toFixed(n >= 100000 ? 0 : 1) + "만" : n >= 1000 ? +(n / 1000).toFixed(1) + "천" : String(n);   // 1.5천 · 2.3만(NBLOG-516)
+  const ring = (p, txt, val, lbl, tip, met, fs = Math.min(9.5, 32 / txt.length)) => `<div class="gd${p == null ? " nil" : ""}${met ? " hit" : ""}" title="${esc(tip)}"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" class="gt"/>${p == null ? "" : `<circle cx="18" cy="18" r="15" class="gv" stroke-dasharray="${(Math.min(100, p) * 0.9425).toFixed(1)} 94.25" transform="rotate(-90 18 18)"/>`}<text x="18" y="${(18 + fs * .35).toFixed(1)}"${fs < 9.5 ? ` style="font-size:${fs.toFixed(1)}px"` : ""}>${esc(txt)}</text></svg><span>${esc(val)}</span></div>`;   // 값 = 7일 평균(사용자 2026-11-25, NBLOG-514) · 네 글자 이상(100%~)은 글자만 줄여 링 안에(NBLOG-740)
+  const goalCell = id => { const r = gRow(id); if (!r) return "";
+    return ring(r.uv_pct, r.uv_pct == null ? "—" : r.uv_pct + "%", kn(r.uv7), "방문", `방문자 7일 평균 ${r.uv7 ?? "—"} / ${G.uv.toLocaleString()}`, r.uv_pct >= 100)
+      + ring(r.approved ? r.won_pct : null, r.approved ? (r.won_pct ?? 0) + "%" : "—", r.approved ? kn(r.won7 ?? 0) + "원" : r.apply ? (r.apply.status === "IN_CREATION_INSPECTION" ? "심사 중" : +r.apply.from.slice(5, 7) + "/" + +r.apply.from.slice(8)) : "—", "수익", r.approved ? `애드포스트 7일 평균 ${won(r.won7 ?? 0)}원 / ${G.won.toLocaleString()}원` : r.apply ? `애드포스트 ${r.apply.from}~ ${r.apply.note}` : "애드포스트 미신청·심사 중", r.won_pct >= 100); };
+  // 오늘 클립(NBLOG-532) — 영상 = plan.json(info_clip 장부·로그, 매시), 게시물 = host-c 자동 업로드 로그(clip_auto, 5분)가 plan.json 보다 새것
+  const clipCell = id => {
+    const r = (data.clip_plan?.rows || []).find(x => x.blog === id), a = (data.clip_auto?.rows || []).find(x => x.channel === id);
+    const tone = {"올림": "ok", "만듦": "info", "실패": "bad", "확인 필요": "warn", "고칠 것": "warn"};
+    let post = r?.post;
+    if (a?.level === "bad") post = "실패";
+    else if (a?.today && !["올림", "고칠 것"].includes(post)) post = "올림";
+    const why = !r ? "클립 채널 없음" : !r.channel ? r.note : "";
+    const line = (n, st, tip, x = "") => st ? `<div title="${esc(tip)}"><span class="dot ${tone[st] || ""}"></span><span class="rl">${n}</span>${esc(st.replace("(후보 없음)", ""))}${x}</div>`
+      : `<div title="${esc(tip)}"><span class="dot"></span><span class="rl">${n}</span><span class="nil">–</span>${x}</div>`;   // 빈 칸도 회색 점 — 줄 맞춤(2026-11-26 사용자)
+    // 정보 클립 채널 7일 조회(OPS-712) — 영상 줄 끝, 칸 오른쪽 끝 정렬. 줄 높이 그대로
+    const ic = (data.info_clips || []).find(x => x.blog === id && x.plays7 != null);
+    const v7 = ic ? `<span class="c7 mono">${ic.plays7.toLocaleString()}<small>/7일</small></span>` : "";
+    const t7 = ic ? ` · 7일 조회 ${ic.plays7.toLocaleString()}(${(ic.range || []).join("~")})` : "";
+    return line("영상", r?.video, (r?.video ? `정보 클립 ${r.video_at} 회차 · ${r.video}` : why || r?.note || "정보 클립 채널 아님") + t7, v7)
+      + line("게시물", post, post ? `클립 게시물 ${r?.post_at || ""} · ${a?.note || post}` : why || "클립 게시물 없음");
+  };
+  const goalTip = G ? `어제까지 7일 평균 ÷ 목표 — 블로그마다 하루 방문자 ${G.uv.toLocaleString()} · 애드포스트 ${G.won.toLocaleString()}원` : "";
+  const head = `<div class="row hd"><span>블로그</span><span>방문자${helpHtml(uvTip)}</span><span>목표${helpHtml(goalTip)}</span><span>발행 현황${wkInfo(data.blogs[0]?.week)}</span><span>오늘 클립</span><span>수익 7일</span><span>상태</span></div>`;
+  // 상태 칸 = 칩 하나(사용자 2026-12-14, NBLOG-647·654) — 휴식 중이면 '검색 누락 ~M/D'(10일 휴식 끝 날짜만), 아니면 '검색 누락 N'
+  // 칩 말풍선(올림·누름, NBLOG-721) = 휴식 설명 + 검색 누락 글 + blockType 7일 검사 요약 — 예전 줄 펼침 내용
+  const restEnd = r => { const m = r.match(/휴식 끝 (\d+\/\d+)/); return m ? `검색 누락 ~${m[1]}` : r; };
+  const EXPAND = false;   // NBLOG-721 줄 펼침 끔(내용은 상태 칩 말풍선으로) — 다시 쓰려면 true: details 줄·.bx 펼침·'모두 펼치기' 단추가 살아난다
+  $("blogsall").hidden = !EXPAND;
+  // 8개 블로그 각각 목표(NBLOG-413) — 어제까지 7일 평균
+  $("blogs").innerHTML = head + data.blogs.map(b => {
+    const m = Math.max(...b.uv_series, 1);
+    const bars = b.uv_series.map((v, i) => `<div class="bar${i === b.uv_series.length - 1 ? " last" : ""}" style="height:${Math.max(8, Math.round(v / m * 100))}%"></div>`).join("");
+    const d = b.delta_pct;
+    // 검색 누락 = blockType 3 하나뿐(사용자 지시 2026-11-04)
+    const miss = (b.bt3 || []).map(m => ({...m, why: m.hide ? `숨겨야 함 · ${m.hide}` : "blockType 3"}));   // hide = 공개로 남은 3 글(NBLOG-625)
+    const firstMiss = miss.length && !data.blogs.slice(0, data.blogs.indexOf(b)).some(x => (x.bt3 || []).length);
+    if (EXPAND && miss.length && location.hash === "#ck-miss") openBlogs.add(b.id);
+    // 최근 7일 발행 글별 blockType(NBLOG-468) — 요약 한 줄만. 비공개로 돌린 3 글 목록은 지웠다(사용자 2026-12-18, NBLOG-721)
+    const b7 = b.bt7 || [], n3 = b7.filter(x => x.block_type === 3).length;
+    const btSum = `blockType 7일 · 3(검색 제외) ${n3} / ${b7.length}건 · ${at(b.bt_ts, "확인")}`, btOk = n3 ? "" : b7.length ? `${b7.length}건 전부 0 정상` : "기록 없음";
+    const stText = b.status.text === "검색 누락" && miss.length ? `검색 누락 ${miss.length}` : b.status.text;
+    const restOn = b.rest && !/^숨겨야 함/.test(b.status.text);   // 숨겨야 함(NBLOG-625)은 할 일이라 휴식보다 먼저
+    const chipText = restOn ? restEnd(b.rest) : `${stText}${b.status.level === "warn" ? " ⚠️" : ""}`;
+    const tm = m => (m.published_at || "").slice(5, 16).replace("T", " ").replace("-", "/");
+    ST[b.id] = `<div class="th2">${esc(b.id)} · ${esc(chipText)}</div>`
+      + (restOn ? `<div class="nt">${esc(stText)} · ${esc(b.rest)} — blockType 3 휴식, 마지막 bt3 + 10일에 시험 1건, 그 글도 3 이면 다시 10일(NBLOG-677)</div>` : "")
+      + (miss.length ? `<div class="mh">검색 누락 ${miss.length} · blockType 3 = 네이버가 검색에서 뺀 글</div>${miss.map(m => `<div class="li dr"><span class="mono">${esc(tm(m))}</span><span class="t" title="${esc(m.title)}">${ext(m.url, m.title)}</span></div>${m.hide ? `<div class="nt">숨겨야 함 · ${esc(m.hide)}</div>` : ""}`).join("")}` : "")
+      + `<div class="nt">${esc(btSum)}${btOk ? ` · <span style="color:var(--ok)">${esc(btOk)}</span>` : ""}</div>`;
+    const row = `<div class="row"><div class="bn">${EXPAND ? CHEV : ""}<div class="av" style="background:${AV[b.id] || "var(--dim)"}">${esc(b.name[0].toUpperCase())}</div><div><div class="bname">${esc(b.name)}${b.topic ? `<span class="tp">(${esc(b.topic)})</span>` : ""}</div><div class="brole">${esc(b.role)}</div></div></div>
+      <div class="spark c-spark"><div class="bars">${bars}</div><span class="num mono">${b.uv ?? "—"}</span><span class="dpct ${d < 0 ? "down" : "up"}">${d == null ? "" : (d < 0 ? "▼ " : "▲ ") + Math.abs(d) + "%"}</span></div>
+      <div class="c-goal">${goalCell(b.id)}</div>
+      <div class="c-segs">${wkCell(b)}</div>
+      <div class="c-clip">${clipCell(b.id)}</div>
+      <div class="c-rev">${[["애드포스트", b.adpost_7d], ["쇼핑커넥트", b.sc_7d]].map(([n, v]) => `<div><span class="rl">${n}</span> ${v == null ? '<span class="sm">연결 안 됨</span>' : `<span class="mono">${won(v)}원</span>`}</div>`).join("")}</div>
+      <div><button type="button" class="chip ${restOn ? "bad" : b.status.level}" data-wk="st|${esc(b.id)}" aria-label="${esc(`${b.id} 상태 ${chipText} — 자세히`)}">${esc(chipText)}</button></div></div>`;
+    const cls = `brow${miss.length || /검색 누락/.test(b.status.text) ? " miss" : ""}`, idAttr = firstMiss ? ' id="ck-miss"' : "";
+    if (!EXPAND) return `<div class="${cls}"${idAttr} data-b="${esc(b.id)}">${row}</div>`;
+    return `<details class="${cls}"${idAttr} data-b="${esc(b.id)}"${openBlogs.has(b.id) ? " open" : ""}><summary>${row}</summary>
+      <div class="bx">
+        ${miss.length ? `<div class="missl"><div class="lbl">검색 누락 ${miss.length} · blockType 3 = 네이버가 검색에서 뺀 글</div>${miss.map(m => `<div class="li"><span class="tm mono">${esc(tm(m))}</span><div style="min-width:0"><div class="pt" title="${esc(m.title)}">${ext(m.url, m.title)}</div></div><span class="chip bad">${esc(m.why)}</span></div>`).join("")}</div>` : ""}
+        <div><div class="lbl">${esc(btSum)}${btOk ? `<span class="ok">${esc(btOk)}</span>` : ""}</div></div>
+      </div></details>`;
+  }).join("");
+  WK = Object.fromEntries(data.blogs.map(b => [b.id, b.week]));
+  wkShow();   // 고정해 둔 칸·칩은 다시 그려도 열린 채
+  if (EXPAND) { $("blogs").querySelectorAll("details.brow").forEach(el => el.addEventListener("toggle", () => { el.open ? openBlogs.add(el.dataset.b) : openBlogs.delete(el.dataset.b); allLabel(); })); allLabel(); }
+
+  $("blogsat").textContent = EXPAND ? `줄을 누르면 검색 누락·blockType · ${at(data.generated_at, "확인")}` : `상태 칩에 검색 누락·blockType · ${at(data.generated_at, "확인")}`;
+  $("scpostsat").textContent = at(data.generated_at, "확인");
+  // 쇼핑커넥트 최근 글
+  $("scposts").innerHTML = (data.sc_posts || []).map(p => `<div class="li"><span class="tm mono">${esc(p.at.slice(0, 5))}</span><div style="min-width:0"><div class="pt" title="${esc(p.title)}">${esc(p.title)}</div><div class="pm">${esc(p.blog)}${p.views7 != null ? ` · 7일 조회 ${p.views7}` : ""}${p.clip ? ` · <a href="${esc(p.clip)}" target="_blank" rel="noopener">▶ 클립</a>` : p.stage === "Published" ? " · 클립 대기" : ""}</div></div>${stageChip(p)}</div>`).join("") || `<div class="empty-li">최근 14일 쇼핑커넥트 글 없음</div>`;
+  // 정보형 AI 클립(NBLOG-411)
+  // 클립 운영 계획 — 블로그 × 채널·영상·게시물 오늘 상태(NBLOG-423, plan.json = post_clip --watch 매시). 영상만 판다랭크 크레딧, 게시물은 무관
+  const cp = data.clip_plan;
+  if (cp) {
+    const tone = v => ({"올림": "ok", "만듦": "ok", "실패": "bad", "확인 필요": "warn", "고칠 것": "warn"})[v] || "";
+    const links = r => (r.post_links || []).map(u => ext(u.url, u.fix.length ? `⚠️ ${u.fix.join(", ")}` : "게시물")).join(" ");   // 오늘 앱에 올린 게시물(NBLOG-433)
+    const cell = (when, st) => when ? `${esc(when)} ${st ? `<span class="chip ${tone(st)}">${esc(st)}</span>` : ""}` : `<span class="dim">없음</span>`;
+    $("clipat").innerHTML = `판다랭크 크레딧 오늘 남은 ${cp.credit_left ?? "?"}/${cp.credit_day} · 영상 1개 ${cp.credit_per_video}, 게시물은 크레딧 무관 · 게시물 자동 업로드 ${data.clip_auto ? `마지막 회차 ${esc(data.clip_auto.last_run || "오늘 없음")}` : "기록 없음"} · <a href="/clip-posts.html">게시물 목록 ›</a> · ${esc(at(cp.generated_at, "확인"))}`;
+    $("clipplan").innerHTML = cp.rows.map(r => `<tr${r.sig.length ? ' style="color:var(--bad)"' : ""}>
+      <td class="l"><b>${esc(r.name)}</b><div class="dim">${esc(r.blog)}</div></td>
+      <td class="l">${r.channel ? `<a href="https://clip.naver.com/@${esc(r.channel)}" target="_blank" rel="noopener">@${esc(r.channel)} ↗</a>` : `<span class="dim">없음</span>`}${r.sig.length ? ` <span class="chip bad">⚠️ ${esc(r.sig.join(", "))}</span>` : ""}</td>
+      <td class="l">${cell(r.video_at, r.video)}</td><td class="l">${cell(r.post_at, r.post)} ${links(r)}</td>
+      <td class="mono">${r.post_month == null ? "—" : `${r.post_month}/15`}</td><td class="mono">${r.pending ? `<span class="chip warn">${r.pending}</span>` : "—"}</td><td class="l dim">${esc(r.note)}</td></tr>`).join("");
+  } else $("clipat").textContent = "클립 크론 전면 중단 2026-12-17(NBLOG-715)";
+  const ics = data.info_clips || [];
+  $("icat").textContent = at(data.generated_at, "확인");
+  const ago = (t) => t ? t.slice(5, 16).replace("-", "/").replace("T", " ") : "—";
+  $("icsum").innerHTML = ics.map(c => c.error ? `<tr><td class="l">${esc(c.blog)}</td><td class="l" colspan="9"><span class="chip bad">못 읽음</span> ${esc(c.error)}</td></tr>`
+    : !c.profile ? `<tr><td class="l">${esc(c.blog)}</td><td colspan="9" class="l"><span class="chip warn">클립 프로필 없음</span> clipcreators.naver.com 에서 프로필 만들기 필요(사람)</td></tr>`
+    : `<tr><td class="l"><a href="${esc(c.url)}" target="_blank" rel="noopener">@${esc(c.clip_id)}</a> <span class="pm">${esc(c.blog)}</span></td>`
+      + `<td>${c.today ? `<span class="chip ok">올림</span>` : `<span class="chip">아직</span>`}</td><td class="mono">${c.made}</td><td class="mono">${c.clips}</td><td class="mono">${c.followers ?? "—"}</td>`
+      + `<td class="mono">${c.plays7 ?? "—"}</td><td class="mono">${c.outside ?? "—"}${c.plays7 ? ` <span class="pm">(${Math.round(100 * c.outside / c.plays7)}%)</span>` : ""}</td><td class="mono">${c.tag_clicks}</td><td class="mono">${c.monetize ? `${Number(c.monetize.plays90).toLocaleString()} / 300만 · ${c.monetize.followers} / 1,000${c.monetize.near ? ` <span class="chip warn">신청 검토</span>` : ""}` : "—"}</td><td class="l mono">${ago(c.last)}</td></tr>`).join("")
+    || `<tr><td class="l" colspan="10">아직 기록 없음</td></tr>`;
+  const rec = ics.flatMap(c => (c.recent || []).map(r => ({...r, blog: c.blog}))).sort((a, b) => b.ts.localeCompare(a.ts)).slice(0, 10);
+  $("icrecent").innerHTML = rec.map(r => `<div class="li"><span class="tm mono">${esc(ago(r.ts).slice(0, 5))}</span><div style="min-width:0"><div class="pt" title="${esc(r.title || "")}">${esc(r.hook || r.title || "")}</div><div class="pm">${esc(r.blog)} · 조회 ${r.views ?? "—"} · <a href="${esc(r.post)}" target="_blank" rel="noopener">원 글</a></div></div><a class="chip ${r.ok ? "ok" : "bad"}" href="${esc(r.clip)}" target="_blank" rel="noopener">${r.ok ? "✓" : "확인"} ▶</a></div>`).join("")
+    || `<div class="empty-li">아직 올린 정보형 클립 없음</div>`;
+  $("icentry").innerHTML = ics.filter(c => (c.entry || []).length).map(c => `<div class="li"><span class="tm mono">${esc(c.blog)}</span><div style="min-width:0"><div class="pm">${(c.entry || []).map(e => `${esc(e.name)} ${e.n}`).join(" · ")}</div><div class="pm">${esc((c.range || []).join(" ~ "))}</div></div></div>`).join("")
+    || `<div class="empty-li">아직 조회 없음</div>`;
+
+  if (sugs && sugs.goal) {
+    $("sugmeta").textContent = `blog-a 하루 1만 원 · ${sugs.generated_at.slice(5, 10).replace("-", "/")} ${sugs.generated_at.slice(11, 16)} 자동 · 제안만, 승인 전엔 아무것도 안 바뀜`;
+    const g = sugs.goal || {}, won = (n) => (n == null ? "-" : Number(n).toLocaleString() + "원");
+    $("coachgoal").innerHTML = g.target ? `<div class="hl">${esc(sugs.headline || "")}</div>
+      <div class="gl mono">어제 ${won(g.yesterday)} · 7일 평균 ${won(g.avg7)}(${g.pct7}%) · 28일 평균 ${won(g.avg28)} · 클릭 하루 ${g.clicks_per_day7}회 / 필요 ${g.clicks_needed ?? "-"}회 · 광고 노출 필요 ${g.ad_imps_needed?.toLocaleString() ?? "-"}/일</div>
+      <div class="bar"><i style="width:${Math.min(100, g.pct7 || 0)}%"></i></div>` : "";
+    $("sugs").innerHTML = sugs.items.map((s, i) => `<div class="sg${s.hold ? " hold" : ""}"><span class="n mono">${s.hold ? "판단 보류" : "개선 " + (i + 1)}</span><span class="t">${esc(s.title)}</span><span class="e">${esc(s.evidence)}</span><span class="s mono">${esc(s.sample)}</span></div>`).join("");
+    const fl = sugs.floor, rt = sugs.retro || {};
+    $("coachmore").innerHTML = [
+      ...(() => { const tag = `${+sugs.generated_at.slice(5, 7)}/${sugs.generated_at.slice(8, 10)}`, gs = sugs.guidance || [], ps = sugs.proposals || [];
+        return [gs.length ? `<h4>쓰는 법 제안 — 승인 대기(세션에 "${tag}-번호 반영"이라고 하면 반영)</h4>` + gs.map((x, i) => `<div><span class="mono">[${tag}-${i + 1}]</span> ${esc(x)}</div>`).join("") : "",
+          ps.length ? `<h4>큰 변경 제안 — 승인 대기</h4>` + ps.map((p, i) => `<div><span class="mono">[${tag}-${gs.length + i + 1}]</span> <b>${esc(p.title)}</b> — ${esc(p.why)} <span class="mono">${esc(p.sample || "")}</span></div>`).join("") : ""]; })(),
+      fl ? `<h4>하방(발행 2주 넘은 글 ${fl.posts}개) · ${esc(fl.week)} 주 조회 ${fl.views_prev_week} → ${fl.views}</h4>` + (fl.checks || []).map((c) => `<div>• ${c.rewrite ? "★다시 쓸 후보 · " : ""}${esc(c.verdict)} ${c.prev}→${c.views} '${esc(c.query)}'${c.monthly != null ? " 월 " + c.monthly.toLocaleString() : ""} ${c.pos ? c.pos + "위" : "1페이지 밖"} — ${esc((c.title || "").slice(0, 40))}</div>`).join("") : "",
+      ...["week", "month"].filter((k) => rt[k]).map((k) => `<h4>${k === "week" ? "주간" : "월간"} 회고 ${esc(rt[k].period)} · 평균 ${won(rt[k].prev_avg)} → ${won(rt[k].avg)}</h4><div>${esc(rt[k].summary)}</div>`
+        + [["잘된 것", rt[k].worked], ["안 된 것", rt[k].didnt], ["다음", rt[k].next]].map(([t, xs]) => (xs || []).map((x) => `<div>• ${t}: ${esc(x)}</div>`).join("")).join("")),
+    ].join("");
+    renderPast();
+  } else {
+    $("sugs").innerHTML = `<div class="sg hold"><span class="n mono">아직 없음</span><span class="e">suggest.py 가 아침에 만든다.</span></div>`;
+  }
+
+  renderGoals();
+  renderCompare();
+  renderQc();
+  jumpHash();
+  adMount($("adpost"), data);
+  kfMount($("kflow"));   // 이슈 출발 키워드 선정 시험 운영(NBLOG-575·577)
+  klMount($("klab"));   // 급상승 이슈 + 연관검색어 검색량·발행량(NBLOG-621)
+  tbMount($("topbest"));   // Labs › 주제별 Best 5 — 어드바이저 32주제 하루 상위 5(OPS-758)
+  caMount($("labsrc"));   // Labs Source 고르기 + 어드바이저 실시간 조회(NBLOG-621), 한 번만 붙음
+  rnMount($("runs"));   // 러너 회차·글 단계 기록(NBLOG-596)
+  plMount($("comp"), $("vers"));   // Pipeline › Composition · Versions — 레시피·액션·연결부(NBLOG-618)
+  $("adpostat").textContent = `애드포스트 수입 보고서와 같은 값 · 어제까지 · 맨 위 요약은 전체 블로그 · ${at((data.adposts || []).map(a => a.ts).filter(Boolean).sort().pop(), "수집")}`;
+  revMount($("shoprev"), REV_SHOPPING(data));
+  renderTrend();
+  renderFit();
+}
+
+// Blog Goals — 블로그마다 7일 평균 ÷ 목표 막대 + 코치 한 줄(OPS-709). 숫자는 Overview 목표 칸과 같은 data.goals(5분), 여기는 막힌 곳·신청 일정까지
+function renderGoals() {
+  const G = data.goals, bl = (sugs && sugs.blogs) || {};
+  if (!G || !(G.rows || []).length) { $("bgoals").innerHTML = `<div class="empty-li">목표 자료 없음</div>`; return; }
+  $("goaln").textContent = G.rows.length;
+  $("goalmeta").textContent = `블로그마다 하루 방문자 ${G.uv.toLocaleString()} · 애드포스트 ${G.won.toLocaleString()}원 · 어제까지 7일 평균 · 달성 ${G.rows.filter(r => r.met).length}/${G.rows.length}`;
+  const meter = (lab, v, goal, p, unit, c) => `<div class="bg-m"><span class="bg-l">${lab}</span><span class="mono"><b>${won(v)}</b>${unit}<span class="sm"> / ${goal.toLocaleString()}</span></span><span class="mono bg-p">${p ?? 0}%</span></div><div class="bg-bar"><i style="width:${Math.min(100, p || 0)}%;background:${c}"></i></div>`;
+  $("bgoals").innerHTML = G.rows.map(r => {
+    const c = r.met ? "var(--ok)" : AV[r.blog] || "var(--accent)", ap = r.apply, st = ap && ap.status, denied = st === "CREATION_DENIED";
+    const note = bl[r.blog] || (!r.approved && ap ? ap.note : r.neck) || "";
+    const chip = r.met ? `<span class="chip ok">달성</span>` : r.approved ? "" : `<span class="chip${denied ? " bad" : ""}" title="${esc(ap ? ap.note : "애드포스트 미신청")}">${!ap ? "미신청" : st === "IN_CREATION_INSPECTION" ? "심사 중" : `${denied ? "거절 · 재신청" : "신청"} ${esc(ap.from.slice(5).replace("-", "/"))}~`}</span>`;
+    return `<div class="bg-c"><div class="bg-h"><span class="av" style="background:${AV[r.blog] || "var(--dim)"}">${esc(r.blog[0].toUpperCase())}</span><b>${esc(r.blog)}</b>${chip}</div>
+      ${meter("방문자", r.uv7, G.uv, r.uv_pct, "명", c)}
+      ${r.approved ? meter("애드포스트", r.won7, G.won, r.won_pct, "원", c) : `<div class="bg-m"><span class="bg-l">애드포스트</span><span class="sm">승인 전 — 수익 없음</span></div><div class="bg-bar"></div>`}
+      <div class="bg-n" title="${esc(note)}">${esc(note)}</div>
+      ${r.won_per_uv ? `<div class="sm" title="방문자 1명당 애드포스트 ${r.won_per_uv}원(7일) 기준">5,000원 = 하루 방문자 ${won(r.need_uv)}명</div>` : ""}</div>`;
+  }).join("");
+}
+
+// Coach History — 지난 매일 판단(OPS-705) 날짜별 타임라인. 최근 7일만 펼쳐 보이고 나머지는 접기, 줄을 누르면 그날 제안(번호는 그날 것 그대로)
+function renderPast() {
+  const ps = sugs.past || [];
+  $("pastbox").hidden = !ps.length;
+  if (!ps.length) return;
+  const row = h => { const tag = `${+h.date.slice(5, 7)}/${h.date.slice(8, 10)}`, gs = h.guidance || [], qs = h.proposals || [];
+    return `<details class="ch-d"><summary class="ch-r"><span class="ch-dt mono">${tag}<span class="sm">${"일월화수목금토"[new Date(h.date + "T12:00:00Z").getUTCDay()]}</span></span><span class="ch-dot"></span>
+      <span class="ch-hl">${esc(h.headline || "")}</span><span class="ch-n">${gs.length ? `<span class="chip">쓰는 법 ${gs.length}</span>` : ""}${qs.length ? `<span class="chip info">큰 변경 ${qs.length}</span>` : ""}</span>${CHEV}</summary>
+      <div class="ch-x">${gs.map((x, i) => `<div class="ch-i"><span class="ch-tag mono">${tag}-${i + 1}</span><span>${esc(x)}</span></div>`).join("")}${qs.map((q, i) => `<div class="ch-i"><span class="ch-tag mono p">${tag}-${gs.length + i + 1}</span><span><b>${esc(q.title)}</b> <span class="sm">${esc(q.why || "")}</span></span></div>`).join("") || ""}${gs.length + qs.length ? "" : `<div class="sm">제안 없음</div>`}</div></details>`; };
+  $("pastmeta").textContent = `최근 ${ps.length}일 · 줄을 누르면 그날 제안 · 반영은 세션에 "11/29-1 반영"처럼`;
+  $("coachpast").innerHTML = ps.slice(0, 7).map(row).join("")
+    + (ps.length > 7 ? `<details class="ch-more"><summary class="sm">이전 ${ps.length - 7}일 보기</summary>${ps.slice(7).map(row).join("")}</details>` : "");
+}
+
+// 홈판 정답지 — 어드바이저 메인 유입 트렌드 매일 학습(OPS-618, 벤치마크 학습)
+function renderTrend() {
+  const t = data.trend;
+  if (!t) { $("trend").innerHTML = `<div class="empty-li">아직 기록 없음 — homefeed.trend_learn 크론 확인</div>`; return; }
+  if (t.error) { $("trend").innerHTML = `<div class="err">${esc(t.error)}</div>`; return; }
+  const s = t.summary;
+  // 주제·제목 장치·본문 통계는 Benchmark 탭(Category Mix·Winning Patterns)과 같은 자료라 여기선 뺀다(OPS-709) — 학습 교훈·시점·우리 겹침·글별 클릭 이유만
+  $("trendmeta").innerHTML = `${esc(t.date.slice(5).replace("-", "/"))} 목록 · 최근 ${s.days}일 글 ${s.posts}건 · 주제·제목·본문 통계는 <a href="#sec-benchmark">Benchmark</a> · ${esc(at(t.fetched_at, "수집"))}`;
+  const facts = [["시점", `목록에 오를 때 글 나이 중앙 ${s.age_days}일 · 이틀 이상 머문 글 ${s.stay2_pct}%`]];
+  const why = c => c ? [c.situation, c.emotion, c.hook, c.number].filter(Boolean).join(" / ") : "";
+  $("trend").innerHTML = (t.lessons.length ? `<div class="tlz">${t.lessons.map(l => `<div>· ${esc(l)}</div>`).join("")}</div>` : "")
+    + `<dl class="tf">${facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`
+    + (t.items.length ? `<details class="tfold"><summary class="sm">TOP${t.items.length} 글별 클릭 이유 보기</summary>` : "") + t.items.map(i => `<div class="li"><span class="tm mono">${i.rank}위</span><div style="min-width:0">
+        <div class="pt" title="${esc(i.title)}"><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a></div>
+        <div class="pm">${esc([i.category, i.pattern && "틀 " + i.pattern, why(i.click) && "클릭 이유 " + why(i.click),
+          i.chars != null && `${i.chars}자 · 사진 ${i.images}장`].filter(Boolean).join(" · "))}</div></div>
+        <span class="chip">${i.days_on_list > 1 ? i.days_on_list + "일째" : "신규"}</span></div>`).join("") + (t.items.length ? `</details>` : "");
+}
+
+// Trend Fit(OPS-725) — 우리 글이 트렌드를 따라가나. 못 따라가면 개선점이 묻히지 않게 Insights 맨 위(디스코드엔 안 보냄)
+function renderFit() {
+  const t = data.trend, box = $("fit");
+  if (!t || t.error || !(t.fit || []).length) { box.innerHTML = `<div class="empty-li">${t && t.error ? esc(t.error) : "아직 측정 없음 — monitoring.trend_alignment 크론(08:15) 확인"}</div>`; return; }
+  const dot = {error: "bad", warning: "warn", success: "ok"};
+  $("fitmeta").textContent = `우리 키워드가 홈판 트렌드 TOP 20 을 따라가나 · ${t.fit[0].from.slice(5).replace("-", "/")}~${t.fit[0].to.slice(5).replace("-", "/")}`;
+  box.innerHTML = t.fit.map(f => `<div class="fit-r"><div class="fit-h"><span class="dot ${dot[f.level]}"></span><strong>${esc(f.blog)}</strong>
+      <span class="mono">트렌드 ${f.hits}/${f.top} · 주제 안 ${f.hits_topic}/${f.in_topic} · 우리 글 ${f.posts_hit}/${f.posts} · 홈판 ${f.home == null ? "-" : f.home.toLocaleString()}</span></div>`
+    + (f.tips.length ? `<ul class="fit-t">${f.tips.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "") + `</div>`).join("")
+    + ((t.search || []).length ? `<div class="fit-s">검색 1페이지(어제 확인) · ${t.search.map(esc).join(" · ")}</div>` : "");
+}
+
+function renderCompare() {
+  $("tabs").innerHTML = AXES.map(([k, n]) => `<button class="tab${k === axis ? " on" : ""}" data-k="${k}">${n}</button>`).join("");
+  $("axisname").textContent = AXES.find(a => a[0] === axis)[1];
+  const rows = data.compare[axis] || [];
+  const m = Math.max(...rows.map(r => r.views_avg), 1);
+  $("cmp").innerHTML = rows.map(r => `<tr class="${r.n < 5 ? "low" : ""}"><td class="l">${esc(r.k)}</td><td class="mono">${r.n}</td><td><div class="cellbar"><div class="cb" style="width:${Math.round(r.views_avg / m * 80)}px"></div><span class="mono">${r.views_avg}</span></div></td><td class="mono">${pct(r.search_pct)}</td><td class="mono">${pct(r.home_pct)}</td></tr>`).join("");
+  $("cmpnote").textContent = `7일 다 지난 글 ${data.compare_n}건 · 최근 35일 · 글 5건 미만 행은 흐리게 — 판단 근거로 쓰지 말 것 · 유입 % = 7일 조회 중 비중 · 조회수 ${at(data.blogs.map(b => b.visitors_ts).filter(Boolean).sort()[0], "수집")}`;
+}
+
+$("tabs").addEventListener("click", e => { const k = e.target.dataset.k; if (k) { axis = k; renderCompare(); } });
+
+// 유입 검색어 경쟁력(주간, Insights) — 글별 수익은 AdPost 페이지(adpost.js, OPS-723)
+function renderQc() {
+  const q = (data.advisor || []).find(x => x.query_compare);
+  $("qcmeta").textContent = q ? `${q.blog} · ${q.query_compare.week} 주(월~일) · 크리에이터 어드바이저` : "크리에이터 어드바이저 유입 검색어 경쟁력 — 자료 없음";
+  $("qc").innerHTML = q && q.query_compare.rows.length ? q.query_compare.rows.slice(0, 25).map(r => `<tr><td class="l">${esc(r.q)}${r.my < r.top / 2 ? ' <span class="chip warn">새 글 후보</span>' : ""}</td><td class="mono">${r.my}%</td><td class="mono">${r.top}%</td><td class="mono">${r.total}%</td></tr>`).join("") : `<tr><td class="l" colspan="4">자료 없음 — track_views 가 다음 회차에 모은다</td></tr>`;
+}
+// Blogs 전체 펼치기·접기(사용자 2026-11-25, NBLOG-516)
+const allLabel = () => { const ds = [...$("blogs").querySelectorAll("details.brow")]; $("blogsall").textContent = ds.length && ds.every(d => d.open) ? "모두 접기" : "모두 펼치기"; };
+$("blogsall").addEventListener("click", () => { const ds = [...$("blogs").querySelectorAll("details.brow")], open = !ds.every(d => d.open); ds.forEach(d => d.open = open); allLabel(); });
+poll(load);
+</script>
+</body>
+</html>

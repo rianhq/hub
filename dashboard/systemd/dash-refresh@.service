@@ -1,0 +1,9 @@
+[Unit]
+Description=hub.example.com refresh (one request)
+
+[Service]
+ExecStart=/usr/bin/python3 /path/to/repo/scripts/dashboard/refresh.py
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+TimeoutStartSec=120

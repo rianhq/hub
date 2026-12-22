@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infra · HUB</title>
+<link rel="preload" href="/assets/fonts/hub-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hub-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/dashboard.css">
+<script>try{if((JSON.parse(localStorage.getItem("dash.lnb"))?.narrow??matchMedia("(max-width: 1100px)").matches)&&!matchMedia("(max-width: 760px)").matches)document.documentElement.dataset.lnb="narrow"}catch{}</script><!-- 축소 LNB 를 첫 페인트 전에(OPS-707) -->
+</head>
+<body data-page="infra">
+<div class="app" id="app">
+<header class="hdr" id="hdr"></header>
+<div class="scrim" id="scrim"></div>
+<div class="body">
+  <div class="side" id="side"></div>
+  <div class="content">
+  <main class="main">
+    <div class="head">
+      <div><h1>Infra</h1><div class="sub"><span id="sub">불러오는 중…</span></div></div>
+    </div>
+    <div id="errors"></div>
+    <section>
+      <div class="sec"><span class="st">Devices</span><span class="sm">디스크 남은 용량 · 가동 · 부하(1분)</span></div>
+      <div class="box scroll" id="hosts"></div>
+    </section>
+    <section>
+      <div class="sec"><span class="st">Shared on files.example.com</span><span class="sm">tailnet 기기(회사 PC 포함)가 읽을 수 있는 폴더 · 켜고 끄기는 Claude 에게 요청</span></div>
+      <div class="box scroll" id="shares"></div>
+    </section>
+    <section>
+      <div class="sec"><span class="st">API Usage</span><span class="sm" id="at"></span></div>
+      <div class="box scroll" id="usage"></div>
+    </section>
+  </main>
+  </div>
+</div>
+</div>
+<script src="/assets/common.js"></script>
+<script src="/assets/infra.js"></script>
+</body>
+</html>

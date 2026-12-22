@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google AdSense · HUB</title>
+<link rel="preload" href="/assets/fonts/hub-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hub-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/dashboard.css">
+<link rel="stylesheet" href="/assets/benchmark.css">
+<script>try{if((JSON.parse(localStorage.getItem("dash.lnb"))?.narrow??matchMedia("(max-width: 1100px)").matches)&&!matchMedia("(max-width: 760px)").matches)document.documentElement.dataset.lnb="narrow"}catch{}</script><!-- 축소 LNB 를 첫 페인트 전에(OPS-707) -->
+</head>
+<body data-page="google-adsense">
+<div class="app" id="app">
+<header class="hdr" id="hdr"></header>
+<div class="scrim" id="scrim"></div>
+<div class="body">
+  <div class="side" id="side"></div>
+  <div class="content">
+  <main class="main">
+    <div class="head">
+      <div><h1 id="title">Google AdSense</h1><div class="sub"><span id="sub">불러오는 중…</span></div></div>
+    </div>
+    <nav class="tabs ptabs" id="ptabs" aria-label="채널 및 자료"></nav>
+    <div id="errors"></div>
+    <div class="links" id="links"></div>
+    <section>
+      <div class="sec"><span class="st">Needs Attention <span class="mono" id="needn"></span></span><span class="sm" id="needsplit"></span></div>
+      <div class="checks" id="checks"></div>
+    </section>
+    <section>
+      <div class="sec"><span class="st">Metrics</span><span class="sm" id="metsat"></span></div>
+      <div class="mets" id="mets"></div>
+    </section>
+    <section id="revsec" hidden>
+      <div class="sec"><span class="st">Revenue</span><span class="sm">파트너스 리포트 · 어제까지</span></div>
+      <div class="box appanel" id="revbox"></div>
+    </section>
+    <section>
+      <div class="sec"><span class="st">Upcoming</span><span class="sm" id="tlat"></span></div>
+      <div class="box" id="timeline"></div>
+    </section>
+    <section>
+      <div class="sec"><span class="st">Recent Posts</span><span class="sm" id="itemsnote"></span></div>
+      <div class="box" id="items"></div>
+    </section>
+    <section id="adsense-benchmark" hidden>
+      <div class="sec"><span class="st">Benchmark</span></div>
+      <div class="box bm-mix" id="ab-summary" role="status">불러오는 중…</div>
+      <div class="sec"><span class="st">Site Comparison</span></div>
+      <details class="box ab-more" id="ab-sites" open><summary>사이트 25곳</summary><div id="ab-list"></div></details>
+      <div class="sec"><span class="st">What We Learned</span><span class="sm">wp-site 개선 8개 · 반영 완료</span></div>
+      <div class="box bm-mix" id="ab-takeaway"></div>
+      <details class="box ab-more" id="ab-improvements" open><summary>반영 완료 8개</summary><div id="ab-lessons"></div></details>
+    </section>
+  </main>
+  </div>
+</div>
+</div>
+<script src="/assets/common.js"></script>
+<script src="/assets/revenue.js"></script>
+<script src="/assets/adsense-benchmark.js"></script>
+<script src="/assets/platform.js"></script>
+</body>
+</html>

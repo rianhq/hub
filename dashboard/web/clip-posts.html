@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clip Posts · HUB</title>
+<link rel="preload" href="/assets/fonts/hub-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hub-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/dashboard.css">
+<script>try{if((JSON.parse(localStorage.getItem("dash.lnb"))?.narrow??matchMedia("(max-width: 1100px)").matches)&&!matchMedia("(max-width: 760px)").matches)document.documentElement.dataset.lnb="narrow"}catch{}</script><!-- 축소 LNB 를 첫 페인트 전에(OPS-707) -->
+</head>
+<body data-page="clip-posts">
+<div class="app" id="app">
+<header class="hdr" id="hdr"></header>
+<div class="scrim" id="scrim"></div>
+<div class="body">
+  <div class="side" id="side"></div>
+  <div class="content">
+  <main class="main">
+    <div class="head">
+      <div><h1>Clip Posts</h1><div class="sub"><span id="sub">불러오는 중…</span></div></div>
+    </div>
+    <div id="errors"></div>
+    <section>
+      <div class="sec"><span class="st">Ready to Post</span><span class="sm">host-c 에뮬레이터가 채널당 하루 1건 자동 업로드(매시 :35) · 손으로 올릴 땐 사진 저장 → 본문 복사 → 클립 앱 게시물 탭 · AI 활용 표시 끔</span></div>
+      <div class="cp-b" id="chans" style="margin-bottom:12px"></div>
+      <div id="posts"></div>
+    </section>
+  </main>
+  </div>
+</div>
+</div>
+<script src="/assets/common.js"></script>
+<script src="/assets/clip-posts.js"></script>
+</body>
+</html>

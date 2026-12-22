@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · HUB</title>
+<link rel="preload" href="/assets/fonts/hub-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hub-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/dashboard.css">
+<script>try{if((JSON.parse(localStorage.getItem("dash.lnb"))?.narrow??matchMedia("(max-width: 1100px)").matches)&&!matchMedia("(max-width: 760px)").matches)document.documentElement.dataset.lnb="narrow"}catch{}</script><!-- 축소 LNB 를 첫 페인트 전에(OPS-707) -->
+</head>
+<body data-page="overview">
+<div class="app" id="app">
+<header class="hdr" id="hdr"></header>
+<div class="scrim" id="scrim"></div>
+<div class="body">
+  <div class="side" id="side"></div>
+  <div class="content">
+  <main class="main">
+    <div class="head">
+      <div><h1 id="title">Dashboard</h1><div class="sub"><span id="sub">불러오는 중…</span></div></div>
+    </div>
+    <div id="errors"></div>
+    <section id="alerts" hidden>
+      <div class="sec"><span class="st">Alerts <span class="mono" id="alertn" style="color:var(--bad)"></span></span><span class="sm">장애·제재 — 있을 때만 보인다 · <span id="alertat"></span></span></div>
+      <div class="checks" id="alertlist"></div>
+    </section>
+    <section id="todos" hidden>
+      <div class="sec"><span class="st">To-do <span class="mono" id="needn" style="color:var(--warn)"></span></span><span class="sm">사람이 할 일 · 매일 20:30 디스코드로도 · <span id="todoat"></span></span></div>
+      <div class="checks" id="checks"></div>
+    </section>
+    <section>
+      <div class="sec"><span class="st">Revenue</span><span class="sm">부업 전체 · 어제까지 · 확정 전 금액 포함 · 채널별 상세는 각 메뉴</span></div>
+      <div class="box scroll"><table><thead><tr><th class="l">부업</th><th>어제</th><th>7일</th><th>30일</th><th class="l">상태</th></tr></thead><tbody id="rev"></tbody></table></div>
+    </section>
+    <section>
+      <div class="sec"><span class="st">Platforms</span><span class="sm">카드 제목 = 상세 · ↗ = 외부 관리 페이지</span></div>
+      <div class="pfs" id="pfs"></div>
+    </section>
+    <section>
+      <div class="sec"><span class="st">Upcoming</span><span class="sm">모든 플랫폼 · 주황 = 내가 할 일 · <span id="tlat"></span></span></div>
+      <div class="box" id="timeline"></div>
+    </section>
+  </main>
+  </div>
+</div>
+</div>
+<script src="/assets/common.js"></script>
+<script src="/assets/overview.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+[Unit]
+Description=hub.example.com rebuild
+
+[Service]
+Type=oneshot
+WorkingDirectory=/path/to/repo/scripts/dashboard
+ExecStart=/usr/bin/python3 /path/to/repo/scripts/dashboard/build.py

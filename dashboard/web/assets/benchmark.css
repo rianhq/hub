@@ -1,0 +1,59 @@
+/* Benchmark 탭(OPS-687) — 시안 HUB 캔버스 Bench2A 틀 + Bench2B 두 줄 행. 행은 details 아코디언(Blogs 와 같은 방식) */
+#sec-benchmark{display:flex;flex-direction:column;gap:24px}
+.bm-mix{padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.bm-stack{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:1px}.bm-stack.thin{height:10px}
+.bm-leg{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:12px;color:var(--mute)}
+.bm-leg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}.bm-leg b{color:var(--ink)}
+.bm-sp{flex:1}
+.bm-pat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bm-card{padding:12px 16px;display:flex;flex-direction:column;gap:6px;overflow:visible}
+.bm-ch{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.bm-ch .sm b{color:var(--ink)}
+.bm-b{display:grid;grid-template-columns:96px minmax(0,1fr) 52px;gap:8px;align-items:center;font-size:12px}
+.bm-b i{height:6px;border-radius:3px;background:var(--hi);overflow:hidden}.bm-b i b{display:block;height:100%}.bm-b .mono{text-align:right}
+.bm-ex{display:block;padding-left:8px;border-left:2px solid var(--line2);color:var(--mute);font-size:12px}
+.bm-kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.bm-kv div{display:flex;flex-direction:column}.bm-kv b{font-size:18px;font-weight:600}
+.bm-chips{display:flex;flex-wrap:wrap;gap:4px}.bm-chips .chip{padding:1px 8px;font-size:11.5px}
+#bm-list{min-width:0}
+.bm-r{display:grid;grid-template-columns:200px minmax(0,1fr) 230px 84px;gap:12px;padding:7px 16px;align-items:center}
+.bm-h{padding-block:9px}
+details.bm-row{border-top:1px solid var(--line)}
+details.bm-row>summary{list-style:none;cursor:pointer}
+details.bm-row>summary::-webkit-details-marker{display:none}
+details.bm-row>summary:hover,details.bm-row[open]>summary{background:var(--hi)}
+.bm-c{display:flex;flex-direction:column;gap:2px;min-width:0}
+.bm-n{display:flex;align-items:center;gap:7px;min-width:0}.bm-n i{width:8px;height:8px;border-radius:2px;flex:none}
+.bm-n b,.bm-t,.bm-l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bm-n b{font-weight:600}.bm-t{font-weight:600}.sm.ink{color:var(--ink)}
+.bm-rk{text-align:right}
+.bm-strip{display:flex;gap:2px;align-items:center;overflow:hidden;white-space:nowrap}
+.bm-strip i{flex:none;border-radius:1px;background:var(--ctl)}
+.bm-strip .k-img{background:var(--cat-2)}.bm-strip .k-quote{background:var(--cat-3)}.bm-strip .k-head{background:var(--ink)}
+.bm-strip .k-link{background:var(--cat-1)}.bm-strip .k-line{background:var(--line2)}.bm-strip .k-etc{background:var(--cat-4)}
+.bm-x{display:grid;grid-template-columns:1.1fr 1.2fr 1.3fr .6fr;gap:14px;padding:10px 16px 14px 40px;background:var(--hi);font-size:12.5px}
+.bm-x>div{min-width:0}.bm-lab{display:block;font-size:12px;color:var(--mute);margin-bottom:3px}
+.bm-li{margin-bottom:3px}.bm-li a{color:var(--ink)}
+.bm-seq{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
+.bm-seq span{font-size:11.5px;padding:0 5px;border-radius:4px;border:1px solid var(--line2);color:var(--mute)}
+.bm-seq .k-img{color:var(--cat-2)}.bm-seq .k-quote{color:var(--cat-3)}.bm-seq .k-head{color:var(--ink);font-weight:600}.bm-seq .k-link{color:var(--cat-1)}
+#bm-day .li{grid-template-columns:40px minmax(0,1fr) auto;gap:10px;padding:8px 16px}#bm-day .li .tm{display:block}
+#bm-more{align-self:flex-start;margin-top:8px}
+@media (max-width:1100px){.bm-pat{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.bm-r{grid-template-columns:minmax(0,1fr) auto}.bm-r>.bm-c:nth-child(3),.bm-h{display:none}.bm-r>.bm-c:nth-child(2){grid-column:1 / -1;grid-row:2}
+  .bm-x{grid-template-columns:minmax(0,1fr);padding-left:16px}}
+/* AdSense 정적 연구 자료 — Naver의 비교 행과 접기 모양 재사용. */
+#adsense-benchmark{display:flex;flex-direction:column;gap:12px}
+#adsense-benchmark .sec{margin-bottom:0}
+#adsense-benchmark .bm-r{grid-template-columns:190px minmax(0,1fr) 170px 110px}
+#adsense-benchmark .bm-x{grid-template-columns:repeat(3,minmax(0,1fr));padding-left:16px;overflow-wrap:anywhere}
+#adsense-benchmark .bm-lab:not(:first-child){margin-top:8px}
+#adsense-benchmark .bm-n b{display:block}
+#adsense-benchmark .ab-more>summary{padding:12px 16px;cursor:pointer;font-weight:600}
+#adsense-benchmark .ab-lesson{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 16px}
+#adsense-benchmark .ab-lesson>span:first-child{min-width:0}
+#adsense-benchmark .chip{white-space:nowrap;justify-self:start}
+@media(max-width:1100px){#adsense-benchmark .bm-r{grid-template-columns:170px minmax(0,1fr) 130px 110px}}
+@media(max-width:760px){
+  #adsense-benchmark .bm-r{grid-template-columns:minmax(0,1fr) auto}
+  #adsense-benchmark .bm-r>.bm-c:nth-child(3){display:flex;grid-column:1 / -1;grid-row:3}
+  #adsense-benchmark .bm-x{grid-template-columns:minmax(0,1fr)}
+}

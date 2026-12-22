@@ -1,0 +1,28 @@
+# 장부·큐·수익 파일이 바뀌면 곧바로 대시보드 JSON 을 다시 만든다(inotify, 상주 프로세스 0). 5분 크론은 놓친 것 복구용으로 그대로.
+[Unit]
+Description=hub.example.com rebuild on data change
+
+[Path]
+PathChanged=%h/.local/share/naver-blog/monitoring/posts_ledger.jsonl
+PathChanged=%h/.local/share/naver-blog/blogs/blog-b/monitoring/posts_ledger.jsonl
+PathChanged=%h/.local/share/naver-blog/blogs/blog-c/monitoring/posts_ledger.jsonl
+PathChanged=%h/.local/share/naver-blog/monitoring/auto_stopped
+PathChanged=%h/.local/share/naver-blog/blogs/blog-b/monitoring/auto_stopped
+PathChanged=%h/.local/share/naver-blog/blogs/blog-c/monitoring/auto_stopped
+PathChanged=%h/.local/share/naver-blog/monitoring/views_structured.jsonl
+PathChanged=%h/.local/share/naver-blog/blogs/blog-b/monitoring/views_structured.jsonl
+PathChanged=%h/.local/share/naver-blog/blogs/blog-c/monitoring/views_structured.jsonl
+PathChanged=%h/.local/share/naver-blog/monitoring/adpost_revenue.json
+PathChanged=%h/.local/share/naver-blog/blogs/blog-b/monitoring/adpost_revenue.json
+PathChanged=%h/.local/share/naver-blog/monitoring/shopping_connect_revenue.json
+PathChanged=%h/.local/share/naver-blog/blogs/blog-b/monitoring/shopping_connect_revenue.json
+PathChanged=%h/.local/share/threads-coupang/ledger.jsonl
+PathChanged=%h/.local/share/threads-coupang/queue.jsonl
+PathChanged=%h/.local/share/threads-coupang/replies.jsonl
+PathChanged=%h/.local/share/threads-coupang/partners_report.json
+PathChanged=%h/.local/share/coupang-partners/ledger.jsonl
+PathChanged=%h/.local/share/wp-site/auto.log
+Unit=dash-build.service
+
+[Install]
+WantedBy=default.target
